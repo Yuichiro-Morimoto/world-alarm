@@ -12,11 +12,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>世界の音で目覚める（テスト版）</title>
+<title>世界の音で目覚める</title>
 <meta name="description" id="metaDesc" content="毎朝ちがう、世界の朝の実録音で目覚めるアラームアプリ。同じ音に慣れて起きられない「アラーム症候群」対策に。全パターンを聞き終わるまで同じ音はくり返されません。インドネシア・カンボジアなど現地録音の朝の音を収録。Android版を先行配布中、6言語対応。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yuichiro-morimoto.github.io/world-alarm/">
-<meta property="og:title" id="ogTitle" content="世界の音で目覚める（テスト版）">
+<meta property="og:title" id="ogTitle" content="世界の音で目覚める">
 <meta property="og:description" id="ogDesc" content="毎朝ちがう、世界の朝の実録音で目覚めるアラームアプリ。同じ音に慣れて起きられない「アラーム症候群」対策に。全パターンを聞き終わるまで同じ音はくり返されません。インドネシア・カンボジアなど現地録音の朝の音を収録。Android版を先行配布中、6言語対応。">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
@@ -133,15 +133,9 @@
   #pvAsk .row{display:flex;gap:8px;flex-wrap:wrap}
   #pvAsk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;color:var(--ink)}
 
-  .share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .share-row a,.share-row button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-  .share-row svg{width:14px;height:14px;fill:currentColor;flex:none}
-  .share-row a.main,.share-row button.main{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .share-label{font-size:12px;color:var(--muted);margin-top:16px}
 
-  .langbar{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
-  .langbar button{flex:none;width:auto;margin:0;padding:6px 12px;font-size:12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;cursor:pointer}
-  .langbar button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .langbar{display:flex;justify-content:center;margin-bottom:6px}
+  .langbar select{flex:none;width:auto;max-width:100%;margin:0;padding:6px 12px;font-size:12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;cursor:pointer;font-family:inherit}
 
   /* 非日本語の表示調整: ラテン文字は同じ級数だと文字数が増えて折り返し・間延びが目立つため、
      級数を約0.91〜0.94倍に落とし、行間も日本語向けの広め設定から少し詰める */
@@ -165,13 +159,15 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="langbar" id="langBar">
-    <button type="button" data-lang="ja">JA</button>
-    <button type="button" data-lang="en">EN</button>
-    <button type="button" data-lang="vi">VI</button>
-    <button type="button" data-lang="id">ID</button>
-    <button type="button" data-lang="ms">MS</button>
-    <button type="button" data-lang="km">KM</button>
+  <div class="langbar">
+    <select id="langSelect" aria-label="Language">
+      <option value="ja">日本語</option>
+      <option value="en">English</option>
+      <option value="vi">Tiếng Việt</option>
+      <option value="id">Bahasa Indonesia</option>
+      <option value="ms">Bahasa Melayu</option>
+      <option value="km">ខ្មែរ</option>
+    </select>
   </div>
   <div class="hero">
     <div class="ripple"></div>
@@ -183,8 +179,8 @@
   </div>
 
   <div class="card bluegrey">
-    <h2 data-i18n="testTitle">これは「テスト版」です</h2>
-    <p class="lead" data-i18n="testLead1">世界の朝の実録音で目覚めるアラームを、本当にアプリとして実現できるか確かめるための試作品です。音はこのページを開いている間だけ鳴ります。「実録音」バッジの音は、もりーが現地で録った本物の録音です。その他の音は、収録予定の音のイメージ音です。</p>
+    <h2 data-i18n="testTitle">これは「Web版」です</h2>
+    <p class="lead" data-i18n="testLead1">これはWeb版です。音はこのページを開いている間だけ鳴ります。実際のアラームとして使うには、Android版がおすすめです。「実録音」バッジの音は、もりーが現地で録った本物の録音です。その他の音は、収録予定の音のイメージ音です。</p>
     <p class="lead" data-i18n="testLead2">実現できるかどうかは、みなさんの応援とご意見にかかっています。「こんな音で起きたい」「この国の朝が聞きたい」――その一言が、開発を前に進めます。</p>
     <p class="lead" data-i18n="testLead3">なお、ベトナム・インドネシア・マレーシア・フィリピン・カンボジア・日本の音は、実際にもりーが録った音が採用されています。本番のアプリでは、その録音がそのまま鳴ります。</p>
   </div>
@@ -271,21 +267,6 @@
 
 
 
-<div class="card sage" style="text-align:center">
-<h2 style="text-align:left" data-i18n="supportTitle">新しい朝の音を、応援する</h2>
-<p class="note" style="text-align:left" data-i18n="supportNote">このアプリの音は、もりーの旅そのものです。旅を応援してもらえると、次の国へ行けるようになり、新しい朝の音が増えます。</p>
-<a class="primary" href="https://www.youtube.com/@molly_travel1994" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-top:14px;padding:14px;border-radius:12px" data-i18n="supportBtn">YouTubeで応援する（Super Thanks）</a>
-<p class="note" style="margin-top:10px" data-i18n="supportNote2">リンク先のYouTube「ホビサヤ」の動画で「ありがとう（Super Thanks）」から応援できます。</p>
-<div class="share-label" data-i18n="shareLabel">シェアして広めてもらえると嬉しいです</div>
-<div class="share-row">
-<a id="shareX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H4.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg><span data-i18n="shareX">Xでシェア</span></a>
-<a id="shareLine" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.4 7.3 8 7.3.3 0 .7-.1.9.1l.1.1c.1.1.2.3.2.4l.1.9c0 .3.2.6.6.6.1 0 .2 0 .3-.1l.1-.1s1.1-.7 2.2-1.7c2.8-1.2 4.5-3.2 4.5-5.5C22 6.6 17.5 3 12 3z"/><text x="12" y="13.4" text-anchor="middle" font-size="4.4" font-weight="800" fill="#fff">LINE</text></svg><span data-i18n="shareLine">LINEで送る</span></a>
-<a id="shareFb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span data-i18n="shareFb">Facebookでシェア</span></a>
-<a id="shareThreads" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16.2" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">@</text></svg><span data-i18n="shareThreads">Threadsでシェア</span></a>
-<button type="button" id="shareCopy" data-i18n="shareCopy">リンクをコピー</button>
-<button type="button" id="shareNative" style="display:none" data-i18n="shareNative">シェアする</button>
-</div>
-</div>
 
 <div class="card" style="text-align:center">
 <h2 style="text-align:left" data-i18n="feedbackCardTitle">使ってみた感想を聞かせてください</h2>
@@ -331,15 +312,15 @@
 const APK_SIZE = "4.3";
 const I18N = {
 ja:{
-title:"世界の音で目覚める（テスト版）",
+title:"世界の音で目覚める",
 desc:"毎朝ちがう、世界の朝の実録音で目覚めるアラームアプリ。同じ音に慣れて起きられない「アラーム症候群」対策に。全パターンを聞き終わるまで同じ音はくり返されません。インドネシア・カンボジアなど現地録音の朝の音を収録。Android版を先行配布中、6言語対応。",
 kicker:"毎朝ちがう音のアラーム",
 hook:"いつも同じアラーム音、<br>聞くだけで憂鬱になっていませんか？",
 h1:"世界の朝で、<br>目覚める。",
 sub:"このアプリでは、毎日違う音で目覚めることができます。しかも、世界の朝の音で。<br>明日の朝、世界のどこで目覚めるかはお楽しみ。だから朝が、少しだけ憂鬱じゃなくなる。",
 badge:"「実録音」バッジの音は、現地で録った本物の録音です",
-testTitle:"これは「テスト版」です",
-testLead1:"世界の朝の実録音で目覚めるアラームを、本当にアプリとして実現できるか確かめるための試作品です。音はこのページを開いている間だけ鳴ります。「実録音」バッジの音は、もりーが現地で録った本物の録音です。その他の音は、収録予定の音のイメージ音です。",
+testTitle:"これは「Web版」です",
+testLead1:"これはWeb版です。音はこのページを開いている間だけ鳴ります。実際のアラームとして使うには、Android版がおすすめです。「実録音」バッジの音は、もりーが現地で録った本物の録音です。その他の音は、収録予定の音のイメージ音です。",
 testLead2:"実現できるかどうかは、みなさんの応援とご意見にかかっています。「こんな音で起きたい」「この国の朝が聞きたい」――その一言が、開発を前に進めます。",
 testLead3:"なお、ベトナム・インドネシア・マレーシア・フィリピン・カンボジア・日本の音は、実際にもりーが録った音が採用されています。本番のアプリでは、その録音がそのまま鳴ります。",
 androidTitle:"📱 Android版（先行配布）ができました",
@@ -410,22 +391,22 @@ statusSet:(day,time)=>"セットしました：" + day + " " + time + " に起�
 dayToday:"今日", dayTomorrow:"明日",
 testCounting:n=>"試聴：" + n + "秒後に鳴ります（もう一度押すと中止）",
 testCancelBtn:"テストを中止する", testCancelled:"テストを中止しました",
-shareText:"毎朝、世界の朝の実録音で目覚めるアラーム『世界の音で目覚める』。いまテスト版が公開中です。実現には、みなさんの応援とご意見が必要です。",
-shareTitle:"世界の音で目覚める（テスト版）",
+shareText:"毎朝、世界の朝の実録音で目覚めるアラーム『世界の音で目覚める』。いまWeb版が公開中です。実現には、みなさんの応援とご意見が必要です。",
+shareTitle:"世界の音で目覚める",
 copied:"コピーしました ✓", copyPrompt:"このリンクをコピーしてください",
 pvMsg:(c,p,s,r)=>"[" + c + "・" + p + "] を聞いて：" + r + "。",
 fbKind:"", fbBody:"", fbContactTag:""
 },
 en:{
-title:"Daybreak Atlas (Test Version)",
+title:"Daybreak Atlas",
 desc:"An alarm app that wakes you to a different real morning recording from around the world every day \u2014 a fresh answer to 'alarm syndrome', when the same sound stops waking you. Sounds never repeat until you have heard them all. Recorded on location in Indonesia, Cambodia and more. Android early release, in 6 languages.",
 kicker:"AN ALARM WITH A DIFFERENT SOUND EVERY MORNING",
 hook:"Tired of the same alarm sound every morning?<br>Does just hearing it make you gloomy?",
 h1:"Wake up to<br>the world's mornings.",
 sub:"Wake up to a different sound every day \u2014 real morning sounds from around the world.<br>Where you will wake up tomorrow is a surprise. Mornings feel a little less gloomy.",
 badge:"Sounds with the 'Real recording' badge are genuine recordings, made on location",
-testTitle:"This is a test version",
-testLead1:"This prototype tests whether an alarm that wakes you with real morning sounds from around the world can become a real app. Sounds only play while this page is open. Sounds with the 'Real recording' badge are genuine recordings Molly captured on location; the rest are stand-in sounds for recordings planned ahead.",
+testTitle:"This is the web version",
+testLead1:"This is the web version. Sounds only play while this page is open. To use it as a real alarm, the Android app is recommended. Sounds with the 'Real recording' badge are genuine recordings Molly captured on location; the rest are stand-in sounds for recordings planned ahead.",
 testLead2:"Whether it becomes real depends on your support and feedback. A single comment — \"I want to wake up to this sound\" or \"I want to hear a morning in this country\" — moves development forward.",
 testLead3:"The sounds from Vietnam, Indonesia, Malaysia, the Philippines, Cambodia and Japan are actual recordings Molly captured himself. In the real app, those very recordings will play.",
 androidTitle:"📱 The Android app (early access) is here",
@@ -496,23 +477,23 @@ statusSet:(day,time)=>"Set: waking you " + day + " at " + time + ". Good night �
 dayToday:"today", dayTomorrow:"tomorrow",
 testCounting:n=>"Listen: plays in " + n + "s (press again to cancel)",
 testCancelBtn:"Stop listening", testCancelled:"Listening stopped",
-shareText:"\"Daybreak Atlas\" wakes you with real morning recordings from around the world. The test version is out now — your support and feedback will make it real.",
-shareTitle:"Daybreak Atlas (Test Version)",
+shareText:"\"Daybreak Atlas\" wakes you with real morning recordings from around the world. The web version is out now — your support and feedback will make it real.",
+shareTitle:"Daybreak Atlas",
 copied:"Copied ✓", copyPrompt:"Copy this link",
 pvMsg:(c,p,s,r)=>"Listened to [" + c + " · " + p + "]: " + r + ".",
 fbKind:"[Type] ", fbBody:"[Message] ", fbContactTag:"[Contact] "
 }
 };
 I18N.vi = {
-title:"Thức dậy cùng âm thanh thế giới (Bản thử nghiệm)",
+title:"Thức dậy cùng âm thanh thế giới",
 desc:"\u1ee8ng d\u1ee5ng b\u00e1o th\u1ee9c \u0111\u00e1nh th\u1ee9c b\u1ea1n m\u1ed7i ng\u00e0y b\u1eb1ng m\u1ed9t b\u1ea3n ghi bu\u1ed5i s\u00e1ng th\u1eadt kh\u00e1c nhau t\u1eeb kh\u1eafp th\u1ebf gi\u1edbi \u2014 c\u00e1ch m\u1edbi \u0111\u1ec3 \u0111\u1ed1i ph\u00f3 'h\u1ed9i ch\u1ee9ng b\u00e1o th\u1ee9c' khi c\u00f9ng m\u1ed9t \u00e2m thanh kh\u00f4ng c\u00f2n \u0111\u00e1nh th\u1ee9c \u0111\u01b0\u1ee3c b\u1ea1n. \u00c2m thanh kh\u00f4ng l\u1eb7p l\u1ea1i cho \u0111\u1ebfn khi b\u1ea1n nghe h\u1ebft. Ghi tr\u1ef1c ti\u1ebfp t\u1ea1i Indonesia, Campuchia v\u00e0 nhi\u1ec1u n\u01a1i kh\u00e1c. Ph\u00e1t h\u00e0nh s\u1edbm tr\u00ean Android, h\u1ed7 tr\u1ee3 6 ng\u00f4n ng\u1eef.",
 kicker:"BÁO THỨC VỚI ÂM THANH KHÁC NHAU MỖI SÁNG",
 hook:"Bạn có chán âm thanh báo thức giống nhau mỗi sáng không?<br>Chỉ nghe thôi cũng thấy u ám?",
 h1:"Thức dậy cùng<br>buổi sáng của thế giới.",
 sub:"Th\u1ee9c d\u1eady m\u1ed7i ng\u00e0y v\u1edbi m\u1ed9t \u00e2m thanh kh\u00e1c \u2014 \u00e2m thanh bu\u1ed5i s\u00e1ng th\u1eadt t\u1eeb kh\u1eafp th\u1ebf gi\u1edbi.<br>S\u00e1ng mai b\u1ea1n th\u1ee9c d\u1eady \u1edf \u0111\u00e2u l\u00e0 m\u1ed9t b\u1ea5t ng\u1edd. Bu\u1ed5i s\u00e1ng v\u00ec th\u1ebf b\u1edbt u \u00e1m h\u01a1n m\u1ed9t ch\u00fat.",
 badge:"Âm thanh có huy hiệu 'Ghi thật' là bản ghi thật, được ghi tại địa phương",
-testTitle:"Đây là bản thử nghiệm",
-testLead1:"Bản mẫu này kiểm chứng liệu báo thức đánh thức bạn bằng âm thanh buổi sáng thật từ khắp thế giới có thể thành ứng dụng thật hay không. Âm thanh chỉ phát khi trang đang mở. Âm thanh có huy hiệu 'Ghi thật' là bản ghi thật do Molly ghi lại tại địa phương; các âm thanh còn lại là âm thanh mẫu cho những bản ghi dự định thu sau này.",
+testTitle:"Đây là bản web",
+testLead1:"Đây là bản web. Âm thanh chỉ phát khi trang đang mở. Để dùng như báo thức thật, bạn nên dùng ứng dụng Android. Âm thanh có huy hiệu 'Ghi thật' là bản ghi thật do Molly ghi lại tại địa phương; các âm thanh còn lại là âm thanh mẫu cho những bản ghi dự định thu sau này.",
 testLead2:"Việc nó có trở thành hiện thực hay không phụ thuộc vào sự ủng hộ và ý kiến của các bạn. Chỉ một câu — \"Tôi muốn thức dậy với âm thanh này\" hay \"Tôi muốn nghe buổi sáng ở đất nước này\" — cũng giúp việc phát triển tiến lên.",
 testLead3:"Các âm thanh từ Việt Nam, Indonesia, Malaysia, Philippines, Campuchia và Nhật Bản là bản ghi thật do Molly tự ghi lại. Trong ứng dụng chính thức, chính những bản ghi đó sẽ vang lên.",
 androidTitle:"📱 Ứng dụng Android (phát hành sớm) đã có",
@@ -583,22 +564,22 @@ statusSet:(day,time)=>"Đã đặt: sẽ đánh thức bạn " + day + " lúc " 
 dayToday:"hôm nay", dayTomorrow:"ngày mai",
 testCounting:n=>"Nghe thử: sẽ phát sau " + n + " giây (nhấn lần nữa để hủy)",
 testCancelBtn:"D\u1eebng nghe th\u1eed", testCancelled:"\u0110\u00e3 d\u1eebng nghe th\u1eed",
-shareText:"\"Thức dậy cùng âm thanh thế giới\" đánh thức bạn bằng bản ghi buổi sáng thật từ khắp nơi trên thế giới. Bản thử nghiệm hiện đã ra mắt — sự ủng hộ và ý kiến của bạn sẽ biến nó thành hiện thực.",
-shareTitle:"Thức dậy cùng âm thanh thế giới (Bản thử nghiệm)",
+shareText:"\"Thức dậy cùng âm thanh thế giới\" đánh thức bạn bằng bản ghi buổi sáng thật từ khắp nơi trên thế giới. Bản web hiện đã ra mắt — sự ủng hộ và ý kiến của bạn sẽ biến nó thành hiện thực.",
+shareTitle:"Thức dậy cùng âm thanh thế giới",
 copied:"Đã sao chép ✓", copyPrompt:"Hãy sao chép liên kết này",
 pvMsg:(c,p,s,r)=>"Đã nghe [" + c + " · " + p + "]: " + r + ".",
 fbKind:"", fbBody:"", fbContactTag:""
 };
 I18N.id = {
-title:"Bangun dengan Suara Dunia (Versi Uji Coba)",
+title:"Bangun dengan Suara Dunia",
 desc:"Aplikasi alarm yang membangunkan Anda setiap hari dengan rekaman asli pagi yang berbeda dari seluruh dunia \u2014 jawaban baru untuk 'sindrom alarm', saat suara yang sama tak lagi membangunkan. Suara tidak berulang sampai Anda mendengar semuanya. Direkam langsung di Indonesia, Kamboja, dan lainnya. Rilis awal Android, dalam 6 bahasa.",
 kicker:"ALARM DENGAN SUARA BERBEDA SETIAP PAGI",
 hook:"Bosan dengan suara alarm yang sama setiap pagi?<br>Hanya mendengarnya saja sudah membuat murung?",
 h1:"Bangun bersama<br>pagi dari seluruh dunia.",
 sub:"Bangun setiap hari dengan suara yang berbeda \u2014 suara pagi asli dari seluruh dunia.<br>Di mana Anda bangun besok adalah kejutan. Pagi pun terasa sedikit lebih ringan.",
 badge:"Suara dengan lencana 'Rekaman asli' adalah rekaman asli yang direkam di lokasi",
-testTitle:"Ini adalah versi uji coba",
-testLead1:"Prototipe ini menguji apakah alarm dengan rekaman asli suara pagi dari seluruh dunia bisa menjadi aplikasi sungguhan. Suara hanya berbunyi selama halaman ini terbuka. Suara dengan lencana 'Rekaman asli' adalah rekaman asli yang direkam Molly di lokasi; suara lainnya adalah suara contoh untuk rekaman yang direncanakan.",
+testTitle:"Ini adalah versi web",
+testLead1:"Ini adalah versi web. Suara hanya berbunyi selama halaman ini terbuka. Untuk menggunakannya sebagai alarm sungguhan, disarankan memakai aplikasi Android. Suara dengan lencana 'Rekaman asli' adalah rekaman asli yang direkam Molly di lokasi; suara lainnya adalah suara contoh untuk rekaman yang direncanakan.",
 testLead2:"Terwujud atau tidaknya bergantung pada dukungan dan masukan Anda. Satu kalimat saja — \"Saya ingin bangun dengan suara ini\" atau \"Saya ingin mendengar pagi di negara ini\" — mendorong pengembangan ke depan.",
 testLead3:"Suara dari Vietnam, Indonesia, Malaysia, Filipina, Kamboja, dan Jepang adalah rekaman yang benar-benar direkam Molly sendiri. Di aplikasi resminya, rekaman itulah yang akan berbunyi.",
 androidTitle:"📱 Aplikasi Android (akses awal) telah hadir",
@@ -669,22 +650,22 @@ statusSet:(day,time)=>"Diatur: membangunkan Anda " + day + " pukul " + time + ".
 dayToday:"hari ini", dayTomorrow:"besok",
 testCounting:n=>"Dengarkan: berbunyi dalam " + n + " detik (tekan lagi untuk membatalkan)",
 testCancelBtn:"Berhenti mendengarkan", testCancelled:"Pendengaran dihentikan",
-shareText:"\"Bangun dengan Suara Dunia\" membangunkan Anda dengan rekaman asli suara pagi dari seluruh dunia. Versi uji cobanya kini tersedia — dukungan dan masukan Anda akan mewujudkannya.",
-shareTitle:"Bangun dengan Suara Dunia (Versi Uji Coba)",
+shareText:"\"Bangun dengan Suara Dunia\" membangunkan Anda dengan rekaman asli suara pagi dari seluruh dunia. Versi webnya kini tersedia — dukungan dan masukan Anda akan mewujudkannya.",
+shareTitle:"Bangun dengan Suara Dunia",
 copied:"Tersalin ✓", copyPrompt:"Salin tautan ini",
 pvMsg:(c,p,s,r)=>"Mendengarkan [" + c + " · " + p + "]: " + r + ".",
 fbKind:"", fbBody:"", fbContactTag:""
 };
 I18N.ms = {
-title:"Bangun dengan Bunyi Dunia (Versi Ujian)",
+title:"Bangun dengan Bunyi Dunia",
 desc:"Aplikasi penggera yang membangunkan anda setiap hari dengan rakaman sebenar pagi yang berbeza dari seluruh dunia \u2014 jawapan baharu kepada 'sindrom penggera', apabila bunyi yang sama tidak lagi membangunkan anda. Bunyi tidak berulang sehingga anda mendengar semuanya. Dirakam di lokasi di Indonesia, Kemboja dan lain-lain. Keluaran awal Android, dalam 6 bahasa.",
 kicker:"PENGGERA DENGAN BUNYI BERBEZA SETIAP PAGI",
 hook:"Bosan dengan bunyi penggera yang sama setiap pagi?<br>Mendengarnya sahaja sudah membuat anda murung?",
 h1:"Bangun bersama<br>pagi dari seluruh dunia.",
 sub:"Bangun setiap hari dengan bunyi yang berbeza \u2014 bunyi pagi sebenar dari seluruh dunia.<br>Di mana anda bangun esok adalah kejutan. Pagi pun terasa kurang murung.",
 badge:"Bunyi dengan lencana 'Rakaman sebenar' adalah rakaman sebenar yang dirakam di lokasi",
-testTitle:"Ini adalah versi ujian",
-testLead1:"Prototaip ini menguji sama ada penggera dengan rakaman sebenar bunyi pagi dari seluruh dunia boleh menjadi aplikasi sebenar. Bunyi hanya berbunyi semasa halaman ini dibuka. Bunyi dengan lencana 'Rakaman sebenar' adalah rakaman sebenar yang dirakam Molly di lokasi; bunyi lain adalah bunyi contoh bagi rakaman yang dirancang.",
+testTitle:"Ini adalah versi web",
+testLead1:"Ini adalah versi web. Bunyi hanya berbunyi semasa halaman ini dibuka. Untuk menggunakannya sebagai penggera sebenar, aplikasi Android disyorkan. Bunyi dengan lencana 'Rakaman sebenar' adalah rakaman sebenar yang dirakam Molly di lokasi; bunyi lain adalah bunyi contoh bagi rakaman yang dirancang.",
 testLead2:"Sama ada ia menjadi kenyataan bergantung pada sokongan dan maklum balas anda. Satu ayat sahaja — \"Saya ingin bangun dengan bunyi ini\" atau \"Saya ingin mendengar pagi di negara ini\" — mendorong pembangunan ke hadapan.",
 testLead3:"Bunyi dari Vietnam, Indonesia, Malaysia, Filipina, Kemboja dan Jepun adalah rakaman yang benar-benar dirakam oleh Molly sendiri. Dalam aplikasi sebenar, rakaman itulah yang akan berbunyi.",
 androidTitle:"📱 Aplikasi Android (akses awal) telah hadir",
@@ -755,22 +736,22 @@ statusSet:(day,time)=>"Ditetapkan: membangunkan anda " + day + " pada " + time +
 dayToday:"hari ini", dayTomorrow:"esok",
 testCounting:n=>"Dengarkan: berbunyi dalam " + n + " saat (tekan sekali lagi untuk batal)",
 testCancelBtn:"Berhenti mendengar", testCancelled:"Pendengaran dihentikan",
-shareText:"\"Bangun dengan Bunyi Dunia\" membangunkan anda dengan rakaman sebenar bunyi pagi dari seluruh dunia. Versi ujiannya kini tersedia — sokongan dan maklum balas anda akan mewujudkannya.",
-shareTitle:"Bangun dengan Bunyi Dunia (Versi Ujian)",
+shareText:"\"Bangun dengan Bunyi Dunia\" membangunkan anda dengan rakaman sebenar bunyi pagi dari seluruh dunia. Versi webnya kini tersedia — sokongan dan maklum balas anda akan mewujudkannya.",
+shareTitle:"Bangun dengan Bunyi Dunia",
 copied:"Disalin ✓", copyPrompt:"Salin pautan ini",
 pvMsg:(c,p,s,r)=>"Mendengar [" + c + " · " + p + "]: " + r + ".",
 fbKind:"", fbBody:"", fbContactTag:""
 };
 I18N.km = {
-title:"ភ្ញាក់ពីគេងជាមួយសំឡេងពិភពលោក (កំណែសាកល្បង)",
+title:"ភ្ញាក់ពីគេងជាមួយសំឡេងពិភពលោក",
 desc:"កម្មវិធីម៉ោងរោទ៍ដែលដាស់អ្នករាល់ថ្ងៃដោយការថតព្រឹកពិតខុសៗគ្នាពីជុំវិញពិភពលោក — ចម្លើយថ្មីសម្រាប់ «ជំងឺម៉ោងរោទ៍» នៅពេលសំឡេងដដែលលែងដាស់អ្នកបាន។ សំឡេងមិនបន្លឺដដែល រហូតដល់អ្នកស្តាប់គ្រប់ទម្រង់។ ថតផ្ទាល់នៅឥណ្ឌូនេស៊ី កម្ពុជា និងកន្លែងផ្សេងទៀត។ ចេញមុនលើ Android មាន 6 ភាសា។",
 kicker:"ម៉ោងរោទ៍ដែលមានសំឡេងខុសគ្នារៀងរាល់ព្រឹក",
 hook:"ធុញទ្រាន់នឹងសំឡេងម៉ោងរោទ៍ដដែលៗរាល់ព្រឹកមែនទេ?<br>គ្រាន់តែឮក៏មានអារម្មណ៍អាប់អួរហើយ?",
 h1:"ភ្ញាក់ឡើងជាមួយ<br>ព្រឹកពីជុំវិញពិភពលោក។",
 sub:"ជាមួយកម្មវិធីនេះ អ្នកនឹងភ្ញាក់ឡើងជាមួយសំឡេងខុសគ្នារៀងរាល់ថ្ងៃ — សំឡេងព្រឹកពីជុំវិញពិភពលោក។<br>ព្រឹកស្អែកអ្នកនឹងភ្ញាក់នៅទីណានៅលើពិភពលោក គឺជាការភ្ញាក់ផ្អើល។ ហើយវាធ្វើឱ្យពេលព្រឹកមិនសូវអាប់អួរបន្តិច។",
 badge:"សំឡេងដែលមានស្លាក «ការថតពិត» គឺជាការថតពិត ដែលថតផ្ទាល់នៅទីតាំង",
-testTitle:"នេះគឺជាកំណែសាកល្បង",
-testLead1:"នេះគឺជាគំរូដើម ដើម្បីផ្ទៀងផ្ទាត់ថាតើម៉ោងរោទ៍ដែលដាស់អ្នកដោយសំឡេងព្រឹកពិតពីជុំវិញពិភពលោក អាចក្លាយជាកម្មវិធីពិតបានឬអត់។ សំឡេងបន្លឺតែពេលទំព័រនេះបើកប៉ុណ្ណោះ។ សំឡេងដែលមានស្លាក «ការថតពិត» គឺជាការថតពិតដែល Molly ថតផ្ទាល់នៅទីតាំង; សំឡេងផ្សេងទៀតជាសំឡេងគំរូសម្រាប់ការថតដែលគ្រោងទុក។",
+testTitle:"នេះគឺជាកំណែគេហទំព័រ",
+testLead1:"នេះគឺជាកំណែគេហទំព័រ។ សំឡេងបន្លឺតែពេលទំព័រនេះបើកប៉ុណ្ណោះ។ ដើម្បីប្រើជាម៉ោងរោទ៍ពិតប្រាកដ សូមប្រើកម្មវិធី Android។ សំឡេងដែលមានស្លាក «ការថតពិត» គឺជាការថតពិតដែល Molly ថតផ្ទាល់នៅទីតាំង; សំឡេងផ្សេងទៀតជាសំឡេងគំរូសម្រាប់ការថតដែលគ្រោងទុក។",
 testLead2:"វាអាចក្លាយជាការពិតបានឬអត់ អាស្រ័យលើការគាំទ្រ និងមតិយោបល់របស់អ្នក។ ត្រឹមតែមួយឃ្លា — «ខ្ញុំចង់ភ្ញាក់ជាមួយសំឡេងនេះ» ឬ «ខ្ញុំចង់ស្តាប់ព្រឹកនៅប្រទេសនេះ» — ក៏ជំរុញការអភិវឌ្ឍទៅមុខដែរ។",
 testLead3:"សំឡេងពីប្រទេសវៀតណាម ឥណ្ឌូនេស៊ី ម៉ាឡេស៊ី ហ្វីលីពីន កម្ពុជា និងជប៉ុន គឺជាការថតពិតដែល Molly បានថតដោយខ្លួនឯង។ នៅក្នុងកម្មវិធីពិត ការថតទាំងនោះនឹងបន្លឺ។",
 androidTitle:"📱 កម្មវិធី Android (ចេញមុន) បានមកដល់ហើយ",
@@ -841,8 +822,8 @@ statusSet:(day,time)=>"បានកំណត់៖ នឹងដាស់អ្�
 dayToday:"ថ្ងៃនេះ", dayTomorrow:"ថ្ងៃស្អែក",
 testCounting:n=>"ស្តាប់សាកល្បង៖ នឹងរោទ៍ក្នុងរយៈពេល " + n + " វិនាទី (ចុចម្តងទៀតដើម្បីបោះបង់)",
 testCancelBtn:"បញ្ឈប់ការស្តាប់", testCancelled:"បានបញ្ឈប់ការស្តាប់",
-shareText:"«ភ្ញាក់ពីគេងជាមួយសំឡេងពិភពលោក» ដាស់អ្នកដោយការថតព្រឹកពិតពីជុំវិញពិភពលោក។ កំណែសាកល្បងឥឡូវនេះបានចេញហើយ — ការគាំទ្រ និងមតិរបស់អ្នកនឹងធ្វើឱ្យវាក្លាយជាការពិត។",
-shareTitle:"ភ្ញាក់ពីគេងជាមួយសំឡេងពិភពលោក (កំណែសាកល្បង)",
+shareText:"«ភ្ញាក់ពីគេងជាមួយសំឡេងពិភពលោក» ដាស់អ្នកដោយការថតព្រឹកពិតពីជុំវិញពិភពលោក។ កំណែគេហទំព័រឥឡូវនេះបានចេញហើយ — ការគាំទ្រ និងមតិរបស់អ្នកនឹងធ្វើឱ្យវាក្លាយជាការពិត។",
+shareTitle:"ភ្ញាក់ពីគេងជាមួយសំឡេងពិភពលោក",
 copied:"បានចម្លង ✓", copyPrompt:"សូមចម្លងតំណនេះ",
 pvMsg:(c,p,s,r)=>"បានស្តាប់ [" + c + " · " + p + "]៖ " + r + "។",
 fbKind:"", fbBody:"", fbContactTag:""
@@ -870,13 +851,12 @@ const ogd = document.getElementById("ogDesc"); if(ogd) ogd.setAttribute("content
 document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n);});
 document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML = t(el.dataset.i18nHtml);});
 document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh);});
-document.querySelectorAll("#langBar button").forEach(b=>b.classList.toggle("on", b.dataset.lang===lang));
+const langSel = document.getElementById("langSelect"); if(langSel) langSel.value = lang;
 buildDays();
 renderCollection(playing? playing.id: null);
-updateShareLinks();
 }
-document.querySelectorAll("#langBar button").forEach(b=>{
-b.onclick = ()=>{ lang = b.dataset.lang; try{ localStorage.setItem("asa_lang", lang);}catch(e){} applyI18n();};
+document.getElementById("langSelect").addEventListener("change", (e)=>{
+lang = e.target.value; try{ localStorage.setItem("asa_lang", lang);}catch(e){} applyI18n();
 });
 
 // ===== 音源カタログ：国 > パターン（場所・音）の2階層／本番は現地の実録音 =====
@@ -1219,31 +1199,6 @@ document.getElementById("pvAsk").addEventListener("click", (e)=>{
   const row = ask.querySelector(".row"); if(row) row.style.display = "none";
   setTimeout(()=>{ ask.style.display = "none"; }, 1600);
 });
-
-// ===== SNSシェア =====
-function updateShareLinks(){
-  const text = t("shareText");
-  const url = location.href;
-  const eu = encodeURIComponent(url), et = encodeURIComponent(text);
-  const links = {
-    shareX: "https://twitter.com/intent/tweet?text=" + et + "&url=" + eu,
-    shareLine: "https://social-plugins.line.me/lineit/share?url=" + eu,
-    shareFb: "https://www.facebook.com/sharer/sharer.php?u=" + eu,
-    shareThreads: "https://www.threads.net/intent/post?text=" + et + "%20" + eu
-  };
-  // 下部のシェア行を更新する
-  Object.keys(links).forEach(id=>{
-    const el = document.getElementById(id);
-    if(el) el.href = links[id];
-  });
-}
-document.getElementById("shareCopy").addEventListener("click", async (e)=>{
-  try{ await navigator.clipboard.writeText(location.href); e.target.textContent = t("copied"); }
-  catch(err){ window.prompt(t("copyPrompt"), location.href); }
-  setTimeout(()=>{ e.target.textContent = t("shareCopy"); }, 2000);
-});
-const nb = document.getElementById("shareNative");
-if(navigator.share){ nb.style.display = ""; nb.addEventListener("click", ()=>{ navigator.share({title:t("shareTitle"), text:t("shareText"), url:location.href}).catch(()=>{}); }); }
 
 // ===== 初期表示（言語を適用して描画） =====
 applyI18n();
