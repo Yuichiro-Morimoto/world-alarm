@@ -43,21 +43,6 @@
  "description": "毎朝ちがう、世界の朝の実録音で目覚めるアラームアプリ。同じ音に慣れて起きられない「アラーム症候群」対策に、全パターンを聞き終わるまで同じ音がくり返されないシャッフル方式を採用。音はすべて旅人が現地で録音した実録音で、広告は鳴動中の画面には表示されません。"
 }
 </script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  { "@type": "Question", "name": "なぜ「毎朝ちがう音」なの？", "acceptedAnswer": { "@type": "Answer", "text": "同じ音を毎朝聞くと、脳がその音と「起きたくない気持ち」を結びつけて覚えてしまいます（条件反射）。音が毎回ちがえば、その結びつきができにくく、朝の憂鬱さが軽くなる、という考え方です。" } },
-  { "@type": "Question", "name": "音はどこで録ったもの？", "acceptedAnswer": { "@type": "Answer", "text": "すべて、旅人「もりー」が実際に現地へ行って録音した音です。フリー素材や作り物の音は使っていません。鳥の声、海辺の波、雨の街の音、朝のカフェの気配――その場所の朝、そのままの音で起こします。鐘や朝市の音は、今後の収録で追加していく予定です。" } },
-  { "@type": "Question", "name": "アプリは無料？", "acceptedAnswer": { "@type": "Answer", "text": "はい、無料で使えます。アプリ内には広告が表示されますが、広告を消せる有料プラン（買い切り）も用意する予定です。広告が出るのは設定やコレクションの画面だけで、鳴っている最中の画面には出ません。アラーム自体はオフラインでも鳴ります。" } },
-  { "@type": "Question", "name": "音はこれからも増える？", "acceptedAnswer": { "@type": "Answer", "text": "はい。ただし、音が増えるのは「もりー」が旅に出たときだけです。新しい旅のたびに、その土地の朝の音が追加されます。" } },
-  { "@type": "Question", "name": "寝起きがつらくて、つい二度寝してしまいます", "acceptedAnswer": { "@type": "Answer", "text": "同じアラーム音を毎朝聞くと、脳がその音に慣れて、音と「起きたくない」気持ちが結びついてしまうことがあります（アラーム症候群と呼ばれることもあります）。このアプリは、全パターンを聞き終わるまで同じ音がくり返されないシャッフル方式で、毎朝ちがう音が鳴ります。しかも音は世界の朝の実録音。「今日はどこで目覚めるんだろう」という小さな楽しみが、起きるハードルを少し下げます。" } },
-  { "@type": "Question", "name": "アラームアプリを探しています。他のアラームと何が違うの？", "acceptedAnswer": { "@type": "Answer", "text": "違いは3つです。①音はすべて、旅人が現地で録音した実録音。フリー素材や合成音は使っていません。②全パターンを聞き終わるまで同じ音がくり返されないシャッフル方式で、毎朝ちがう音が鳴ります。③広告は設定とコレクションの画面だけに出て、鳴っている最中の画面には出ません。アラーム自体はオフラインでも鳴ります。" } },
-  { "@type": "Question", "name": "仕事に行くのが憂鬱で、朝がつらいです", "acceptedAnswer": { "@type": "Answer", "text": "朝の気分は、目覚めた瞬間の音に左右されることがあります。このアプリは、目覚めの音を「世界のどこかの朝」に変えます。鳥の声、市場のざわめき、海辺の波——その土地の朝の空気ごと届くので、起きた瞬間に小さな旅が始まります。治療や改善を約束するものではありませんが、「いつもの朝」を少しだけ変える工夫として、試してみてください。" } }
- ]
-}
-</script>
 <style>
   /* ホビサヤ・ウェルビーイング基調：低彩度クールトーン＋余白、水の滲みはアクセントのみ */
   :root{
@@ -69,13 +54,10 @@
   body{margin:0;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",-apple-system,"Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
   .wrap{max-width:600px;margin:0 auto;padding:40px 20px 64px}
   .hero{text-align:center;padding:24px 8px 4px}
-  .ripple{width:110px;height:110px;margin:0 auto 8px;border-radius:50%;
-    background:radial-gradient(circle at 42% 40%, rgba(47,93,138,.55) 0%, rgba(127,168,196,.35) 38%, rgba(127,168,196,.12) 62%, rgba(127,168,196,0) 72%)}
-  .kicker{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.34em}
-  .hook{font-size:17px;font-weight:700;color:var(--accent-deep);line-height:1.75;margin:0 0 6px}
+  .heroLogo{width:110px;height:110px;margin:0 auto 8px;border-radius:26px;display:block;box-shadow:0 6px 18px rgba(51,86,110,.16)}
   h1{font-size:32px;font-weight:800;letter-spacing:.03em;margin:12px 0 14px;line-height:1.35}
-  .sub{color:var(--muted);font-size:14px;line-height:2;margin:0}
-  .sub b{color:var(--text)}
+  .logoType{font-size:40px;letter-spacing:.16em;margin:12px 0 2px;line-height:1.2}
+  .enName{font-size:12px;font-weight:700;letter-spacing:.35em;color:var(--muted);margin:0;text-transform:uppercase}
   .real{display:inline-block;font-size:10px;color:#fff;background:var(--accent);border-radius:999px;padding:2px 8px;font-weight:700;vertical-align:2px}
   .badge{display:inline-block;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:11px;color:var(--accent);font-weight:700}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px 20px;margin-top:26px}
@@ -137,10 +119,10 @@
   .pv{flex:none;flex-shrink:0;white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer}
   .pattern>span:first-child{min-width:0}
   .pv.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  #pvAsk{display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-  #pvAsk .q{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px}
-  #pvAsk .row{display:flex;gap:8px;flex-wrap:wrap}
-  #pvAsk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;color:var(--ink)}
+  .pvAsk{display:none;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .pvAsk .q{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .pvAsk .row{display:flex;gap:8px;flex-wrap:wrap}
+  .pvAsk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;color:var(--ink)}
 
 
   .langbar{display:flex;justify-content:center;margin-bottom:6px}
@@ -179,19 +161,14 @@
     </select>
   </div>
   <div class="hero">
-    <div class="ripple"></div>
-    <div class="kicker" data-i18n="kicker">毎朝ちがう音のアラーム</div>
-    <p class="hook" data-i18n-html="hook">いつも同じアラーム音、<br>聞くだけで憂鬱になっていませんか？</p>
-    <h1 data-i18n-html="h1">世界の朝で、<br>目覚める。</h1>
-    <p class="sub" data-i18n-html="sub">このアプリでは、毎日違う音で目覚めることができます。しかも、世界の朝の音で。<br>明日の朝、世界のどこで目覚めるかはお楽しみ。だから朝が、少しだけ憂鬱じゃなくなる。</p>
-    <span class="badge" data-i18n="badge">「実録音」バッジの音は、現地で録った本物の録音です</span>
+    <img class="heroLogo" src="icon-512.png" alt="アサノネ（Dawn Atlas）ロゴ" width="110" height="110">
+    <h1 class="logoType">アサノネ</h1>
+    <p class="enName">Dawn Atlas</p>
   </div>
 
   <div class="card bluegrey">
     <h2 data-i18n="testTitle">これは「Web版」です</h2>
     <p class="lead" data-i18n="testLead1">これはWeb版です。音はこのページを開いている間だけ鳴ります。実際のアラームとして使うには、Android版がおすすめです。「実録音」バッジの音は、もりーが現地で録った本物の録音です。その他の音は、収録予定の音のイメージ音です。</p>
-    <p class="lead" data-i18n="testLead2">実現できるかどうかは、みなさんの応援とご意見にかかっています。「こんな音で起きたい」「この国の朝が聞きたい」――その一言が、開発を前に進めます。</p>
-    <p class="lead" data-i18n="testLead3">なお、ベトナム・インドネシア・マレーシア・フィリピン・カンボジア・日本の音は、実際にもりーが録った音が採用されています。本番のアプリでは、その録音がそのまま鳴ります。</p>
   </div>
 
   <div class="card">
@@ -236,43 +213,11 @@
   <div class="card bluegrey">
     <h2 data-i18n="collectionTitle">あなたの朝の旅</h2>
     <p class="lead" data-i18n="collectionLead">まずは気になる音をタップして、聞いてみてください。目覚めるたびに、旅先がひとつずつ増えていきます。</p>
-    <div id="pvAsk"><div class="q" data-i18n="pvAskQ">聞いてみて、どうでしたか？</div><div class="row"><button type="button" data-rate="good">👍 <span data-i18n="rateGood">よかった</span></button><button type="button" data-rate="bad">👎 <span data-i18n="rateBad">イマイチ</span></button></div></div>
+    <span class="badge" data-i18n="badge">「実録音」バッジの音は、現地で録った本物の録音です</span>
     <div id="countryList"></div>
     <p class="note" style="margin-top:14px" data-i18n="collectionNote">新しい国や音は、アップデートで少しずつ増えていきます。次はラオス、ネパール、トルコなどを予定しています。</p>
   </div>
 
-<div class="card">
-<h2 data-i18n="aboutTitle">このアプリについて</h2>
-<details>
-<summary data-i18n="faq1q">なぜ「毎朝ちがう音」なの？</summary>
-<p data-i18n="faq1p">同じ音を毎朝聞くと、脳がその音と「起きたくない気持ち」を結びつけて覚えてしまいます（条件反射）。音が毎回ちがえば、その結びつきができにくく、朝の憂鬱さが軽くなる、という考え方です。</p>
-</details>
-<details>
-<summary data-i18n="faq2q">音はどこで録ったもの？</summary>
-<p data-i18n="faq2p1">すべて、旅人「もりー」が実際に現地へ行って録音した音です。フリー素材や作り物の音は使っていません。鳥の声、海辺の波、雨の街の音、朝のカフェの気配――その場所の朝、そのままの音で起こします。鐘や朝市の音は、今後の収録で追加していく予定です。</p><p><span data-i18n="faq2p2a">もりーの旅の様子はこちらから見られます：</span><br><a href="https://www.youtube.com/@molly_travel1994" target="_blank" rel="noopener">YouTube「ホビサヤ by もりー」</a>／<a href="https://www.tiktok.com/@molly_japanese" target="_blank" rel="noopener">TikTok @molly_japanese</a></p>
-</details>
-<details>
-<summary data-i18n="faq3q">アプリは無料？</summary>
-<p data-i18n="faq3p">はい、無料で使えます。アプリ内には広告が表示されますが、広告を消せる有料プラン（買い切り）も用意する予定です。広告が出るのは設定やコレクションの画面だけで、鳴っている最中の画面には出ません。アラーム自体はオフラインでも鳴ります。</p>
-</details>
-<details>
-<summary data-i18n="faq4q">音はこれからも増える？</summary>
-<p data-i18n="faq4p1">はい。ただし、音が増えるのは「もりー」が旅に出たときだけです。新しい旅のたびに、その土地の朝の音が追加されます。アプリを入れておくだけで、あなたの「目覚められる場所」が増えていきます。</p>
-<p data-i18n="faq4p2">「もっと音を増やしてほしい」と思ったら、もりーの旅を応援してもらえると嬉しいです。応援は次の旅費になり、行ける国と録れる朝が増えます。</p>
-</details>
-<details>
-<summary data-i18n="faq5q">寝起きがつらくて、つい二度寝してしまいます</summary>
-<p data-i18n="faq5p">同じアラーム音を毎朝聞くと、脳がその音に慣れて、音と「起きたくない」気持ちが結びついてしまうことがあります（アラーム症候群と呼ばれることもあります）。このアプリは、全パターンを聞き終わるまで同じ音がくり返されないシャッフル方式で、毎朝ちがう音が鳴ります。しかも音は世界の朝の実録音。「今日はどこで目覚めるんだろう」という小さな楽しみが、起きるハードルを少し下げます。</p>
-</details>
-<details>
-<summary data-i18n="faq6q">アラームアプリを探しています。他のアラームと何が違うの？</summary>
-<p data-i18n="faq6p">違いは3つです。①音はすべて、旅人が現地で録音した実録音。フリー素材や合成音は使っていません。②全パターンを聞き終わるまで同じ音がくり返されないシャッフル方式で、毎朝ちがう音が鳴ります。③広告は設定とコレクションの画面だけに出て、鳴っている最中の画面には出ません。アラーム自体はオフラインでも鳴ります。</p>
-</details>
-<details>
-<summary data-i18n="faq7q">仕事に行くのが憂鬱で、朝がつらいです</summary>
-<p data-i18n="faq7p">朝の気分は、目覚めた瞬間の音に左右されることがあります。このアプリは、目覚めの音を「世界のどこかの朝」に変えます。鳥の声、市場のざわめき、海辺の波——その土地の朝の空気ごと届くので、起きた瞬間に小さな旅が始まります。治療や改善を約束するものではありませんが、「いつもの朝」を少しだけ変える工夫として、試してみてください。</p>
-</details>
-</div>
 
 
 
@@ -349,7 +294,7 @@ wakeTitle:"おはようございます", stopBtn:"起きた", snoozeBtn:"あと5
 collectionTitle:"あなたの朝の旅",
 collectionLead:"まずは気になる音をタップして、聞いてみてください。目覚めるたびに、旅先がひとつずつ増えていきます。",
 statWakes:"目覚めた回数", statCountries:"目覚めた国", statPatterns:"聞いた朝の音",
-pvAskQ:"聞いてみて、どうでしたか？",rateThanks:"ありがとうございます", rateGood:"よかった", rateOk:"ふつう", rateBad:"イマイチ",
+pvAskQ:(c,p)=>`${c}・${p}を聞いてみてどうでした？`,rateThanks:"ありがとうございます", rateGood:"よかった", rateOk:"ふつう", rateBad:"イマイチ",
 collectionNote:"新しい国や音は、アップデートで少しずつ増えていきます。次はラオス、ネパール、トルコなどを予定しています。",
 aboutTitle:"このアプリについて",
 faq1q:"なぜ「毎朝ちがう音」なの？",
@@ -435,7 +380,7 @@ wakeTitle:"Good morning", stopBtn:"I'm up", snoozeBtn:"Sleep 5 more minutes",
 collectionTitle:"Your Morning Journey",
 collectionLead:"Tap a sound that catches your eye and have a listen. Every time you wake up, a new destination is added.",
 statWakes:"Wake-ups", statCountries:"Countries", statPatterns:"Morning sounds heard",
-pvAskQ:"How was it?",rateThanks:"Thanks for rating!", rateGood:"Loved it", rateOk:"Okay", rateBad:"Not for me",
+pvAskQ:(c,p)=>`How was ${p}, ${c}?`,rateThanks:"Thanks for rating!", rateGood:"Loved it", rateOk:"Okay", rateBad:"Not for me",
 collectionNote:"New countries and sounds will be added little by little in updates. Laos, Nepal, Türkiye and more are planned next.",
 aboutTitle:"About this app",
 faq1q:"Why a different sound every morning?",
@@ -522,7 +467,7 @@ wakeTitle:"Chào buổi sáng", stopBtn:"Tôi dậy rồi", snoozeBtn:"Ngủ th�
 collectionTitle:"Hành trình buổi sáng của bạn",
 collectionLead:"Hãy chạm vào âm thanh bạn tò mò và nghe thử. Mỗi lần thức dậy, một điểm đến mới sẽ được thêm vào.",
 statWakes:"Số lần thức dậy", statCountries:"Số quốc gia", statPatterns:"Âm thanh đã nghe",
-pvAskQ:"Bạn thấy thế nào?",rateThanks:"Cảm ơn bạn!", rateGood:"Rất thích", rateOk:"Bình thường", rateBad:"Không hợp",
+pvAskQ:(c,p)=>`Bạn thấy ${p} (${c}) thế nào?`,rateThanks:"Cảm ơn bạn!", rateGood:"Rất thích", rateOk:"Bình thường", rateBad:"Không hợp",
 collectionNote:"Các quốc gia và âm thanh mới sẽ được thêm dần qua các bản cập nhật. Tiếp theo dự kiến là Lào, Nepal, Thổ Nhĩ Kỳ và nhiều nơi khác.",
 aboutTitle:"Về ứng dụng này",
 faq1q:"Vì sao lại là \"âm thanh khác nhau mỗi sáng\"?",
@@ -608,7 +553,7 @@ wakeTitle:"Selamat pagi", stopBtn:"Saya bangun", snoozeBtn:"Tidur 5 menit lagi",
 collectionTitle:"Perjalanan Pagi Anda",
 collectionLead:"Ketuk suara yang menarik perhatian Anda dan dengarkan. Setiap kali bangun, satu destinasi baru bertambah.",
 statWakes:"Jumlah bangun", statCountries:"Negara", statPatterns:"Suara pagi didengar",
-pvAskQ:"Bagaimana menurut Anda?",rateThanks:"Terima kasih!", rateGood:"Suka", rateOk:"Biasa saja", rateBad:"Kurang cocok",
+pvAskQ:(c,p)=>`Bagaimana ${p}, ${c} menurut Anda?`,rateThanks:"Terima kasih!", rateGood:"Suka", rateOk:"Biasa saja", rateBad:"Kurang cocok",
 collectionNote:"Negara dan suara baru akan ditambahkan sedikit demi sedikit melalui pembaruan. Berikutnya direncanakan Laos, Nepal, Turki, dan lainnya.",
 aboutTitle:"Tentang aplikasi ini",
 faq1q:"Mengapa \"suara berbeda setiap pagi\"?",
@@ -694,7 +639,7 @@ wakeTitle:"Selamat pagi", stopBtn:"Saya sudah bangun", snoozeBtn:"Tidur 5 minit 
 collectionTitle:"Perjalanan Pagi Anda",
 collectionLead:"Ketik bunyi yang menarik perhatian anda dan dengarkan. Setiap kali bangun, satu destinasi baharu ditambah.",
 statWakes:"Bilangan bangun", statCountries:"Negara", statPatterns:"Bunyi pagi didengar",
-pvAskQ:"Bagaimana menurut anda?",rateThanks:"Terima kasih!", rateGood:"Suka", rateOk:"Biasa sahaja", rateBad:"Kurang sesuai",
+pvAskQ:(c,p)=>`Bagaimana ${p}, ${c} menurut anda?`,rateThanks:"Terima kasih!", rateGood:"Suka", rateOk:"Biasa sahaja", rateBad:"Kurang sesuai",
 collectionNote:"Negara dan bunyi baharu akan ditambah sedikit demi sedikit melalui kemas kini. Seterusnya dirancang Laos, Nepal, Turki dan lain-lain.",
 aboutTitle:"Tentang aplikasi ini",
 faq1q:"Mengapa \"bunyi berbeza setiap pagi\"?",
@@ -780,7 +725,7 @@ wakeTitle:"អរុណសួស្តី", stopBtn:"ខ្ញុំភ្ញា
 collectionTitle:"ដំណើរពេលព្រឹករបស់អ្នក",
 collectionLead:"ប៉ះសំឡេងដែលទាក់ទាញអ្នក ហើយស្តាប់មើល។ រាល់ពេលអ្នកភ្ញាក់ គោលដៅថ្មីមួយនឹងត្រូវបានបន្ថែម។",
 statWakes:"ចំនួនដងភ្ញាក់", statCountries:"ប្រទេស", statPatterns:"សំឡេងព្រឹកបានស្តាប់",
-pvAskQ:"តើអ្នកយល់យ៉ាងណាដែរ?",rateThanks:"អរគុណ!", rateGood:"ចូលចិត្តណាស់", rateOk:"ធម្មតា", rateBad:"មិនសូវចូលចិត្ត",
+pvAskQ:(c,p)=>`តើ ${p} នៅ${c} យ៉ាងម៉េចដែរ?`,rateThanks:"អរគុណ!", rateGood:"ចូលចិត្តណាស់", rateOk:"ធម្មតា", rateBad:"មិនសូវចូលចិត្ត",
 collectionNote:"ប្រទេស និងសំឡេងថ្មីនឹងត្រូវបានបន្ថែមបន្តិចម្តងៗតាមរយៈការអាប់ដេត។ បន្ទាប់គ្រោងនឹងមាន ឡាវ នេប៉ាល់ តួកគី និងច្រើនទៀត។",
 aboutTitle:"អំពីកម្មវិធីនេះ",
 faq1q:"ហេតុអ្វីបានជា «សំឡេងខុសគ្នារៀងរាល់ព្រឹក»?",
@@ -991,12 +936,14 @@ function renderCollection(playingId){
     if(!ps.length) return;
     const d = document.createElement("div");
     d.className = "country" + (ps.some(p=>p.id===playingId) ? " playing" : "");
+    d.dataset.country = c.id;
     d.style.setProperty("--country-bg", `url("images/bg-${c.id}.webp")`);
     let html = `<div class="head"><span class="name">${c.flag} ${L(c.country)}</span></div>`;
     ps.forEach(p=>{
       const isPreviewing = (typeof preview !== "undefined" && preview && preview.id===p.id);
       html += `<div class="pattern"><span><span class="place">${L(p.place)}</span>${p.real ? ' <span class="real">' + t("realBadge") + '</span>' : ""}</span><span style="display:flex;align-items:center;gap:8px;flex:none"><button class="pv${isPreviewing ? " on" : ""}" data-pv="${p.id}" type="button">${isPreviewing ? t("stopBtnSmall") : t("listenBtn")}</button></span></div>`;
     });
+    html += `<div class="pvAsk" style="display:none"><div class="q"></div><div class="row"><button type="button" data-rate="good">👍 ${t("rateGood")}</button><button type="button" data-rate="bad">👎 ${t("rateBad")}</button></div></div>`;
     d.innerHTML = html;
     listEl.appendChild(d);
   });
@@ -1182,7 +1129,16 @@ function stopPreview(ask){
   if(!preview) return;
   fadeOut(); playing = null; const was = preview; preview = null;
   renderCollection();
-  if(ask){ const a = document.getElementById("pvAsk"); a.style.display = "block"; a.dataset.pattern = was.id; }
+  if(ask){
+    const c = COUNTRIES.find(x=>x.patterns.some(p=>p.id===was.id));
+    const slot = c ? listEl.querySelector(`.country[data-country="${c.id}"] .pvAsk`) : null;
+    if(slot){
+      slot.querySelector(".q").textContent = t("pvAskQ")(L(c.country), L(was.place));
+      const row = slot.querySelector(".row"); if(row) row.style.display = "";
+      slot.dataset.pattern = was.id;
+      slot.style.display = "block";
+    }
+  }
 }
 listEl.addEventListener("click", (e)=>{
   const b = e.target.closest("[data-pv]"); if(!b) return;
@@ -1196,9 +1152,9 @@ listEl.addEventListener("click", (e)=>{
   document.querySelectorAll("[data-pv]").forEach(x=>{ if(x.dataset.pv===id){ x.textContent = t("stopBtnSmall"); x.classList.add("on"); } });
 });
 const VOTE_URL = "https://script.google.com/macros/s/AKfycbxPuZ1IU7ambDxFWR1zLTEaH3hjJKRP99J5r2yxuoZLbNa2LHfYTDZ4d89OaxgwU1VRdg/exec";
-document.getElementById("pvAsk").addEventListener("click", (e)=>{
+listEl.addEventListener("click", (e)=>{
   const b = e.target.closest("[data-rate]"); if(!b) return;
-  const ask = document.getElementById("pvAsk");
+  const ask = b.closest(".pvAsk"); if(!ask) return;
   const p = ALL_PATTERNS.find(x=>x.id===ask.dataset.pattern);
   if(p && VOTE_URL){
     try{
