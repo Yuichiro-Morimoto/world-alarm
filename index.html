@@ -124,6 +124,14 @@
   .pvAsk .row{display:flex;gap:8px;flex-wrap:wrap}
   .pvAsk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;color:var(--ink)}
 
+  #armedBadge{text-align:center;font-size:19px;font-weight:800;color:var(--ink);background:var(--bluegrey);border:1px solid var(--line);border-radius:14px;padding:12px 10px;margin-top:14px;line-height:1.5}
+  #standby{position:fixed;inset:0;background:#04070a;color:#e8f0f3;z-index:90;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:24px}
+  #standby .sb-clock{font-size:88px;font-weight:800;letter-spacing:.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+  #standby .sb-date{font-size:18px;color:#9fb6c0;margin-top:8px}
+  #standby .sb-next{font-size:21px;font-weight:800;margin-top:36px;color:#cfe0e8;line-height:1.5}
+  #standby .sb-snooze{font-size:20px;font-weight:800;margin-top:14px;color:#ffd9a0;line-height:1.5}
+  #standby .sb-hint{position:absolute;bottom:34px;left:16px;right:16px;font-size:12px;color:#5f7681;line-height:1.6}
+
 
   .langbar{display:flex;justify-content:center;margin-bottom:6px}
   .langbar select{flex:none;width:auto;max-width:100%;margin:0;padding:6px 12px;font-size:12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;cursor:pointer;font-family:inherit}
@@ -199,6 +207,8 @@
       <input type="range" id="volSlider" min="10" max="100" value="80">
     </div>
     <button class="primary" id="setBtn" data-i18n="setBtn">この時刻にセットする</button>
+    <div id="armedBadge" style="display:none"></div>
+    <button class="small-link" id="standbyLink" data-i18n="showStandby" style="display:none">待機画面を表示</button>
     <div id="status" data-i18n="statusDefault">まだセットされていません</div>
     <button class="small-link" id="playNowBtn" data-i18n="playNowBtn">試聴する（3秒後に鳴ります）</button>
   </div>
@@ -233,6 +243,14 @@
 <p class="note" style="text-align:center;margin-top:14px" data-i18n="copyright">© Molly</p>
 </div>
 
+
+<div id="standby" style="display:none" role="button" aria-label="standby">
+  <div class="sb-clock" id="sbClock">--:--</div>
+  <div class="sb-date" id="sbDate"></div>
+  <div class="sb-next" id="sbNext" style="display:none"></div>
+  <div class="sb-snooze" id="sbSnooze" style="display:none"></div>
+  <p class="sb-hint" data-i18n="standbyHint">タップで通常表示に戻ります（アラームは解除されません）</p>
+</div>
 
 <div class="modal" id="fbModal">
 <div class="sheet">
@@ -343,6 +361,15 @@ statusGoodMorning:(c,p)=>"おはようございます。今朝は " + c + "・" 
 statusStopped:"止めました",
 statusSnooze:"スヌーズ：5分後に、もう一度鳴ります",
 statusSet:(day,time)=>"セットしました：" + day + " " + time + " に起こします。おやすみなさい 🌙",
+cancelBtn:"解除する", nextLabel:"次回",
+statusRearmed:s=>"次回もセットしました：" + s,
+statusPassed:s=>"保存した時刻は過ぎていたので、次回にセットし直しました：" + s,
+keepScreenNote:"朝まで画面をつけたまま、充電しながら置いてください。",
+statusSnoozeLeft:(r,n)=>"スヌーズ中（" + n + "回目）：あと " + r + " で鳴ります",
+standbyAlarmLabel:"次回のアラーム",
+standbyHint:"タップで通常表示に戻ります（アラームは解除されません）",
+showStandby:"待機画面を表示",
+playFailWarn:"⚠ 録音を再生できなかったため、代わりの音で鳴らします",
 dayToday:"今日", dayTomorrow:"明日",
 testCounting:n=>"試聴：" + n + "秒後に鳴ります（もう一度押すと中止）",
 testCancelBtn:"テストを中止する", testCancelled:"テストを中止しました",
@@ -429,6 +456,15 @@ statusGoodMorning:(c,p)=>"Good morning. Today you woke up in " + c + " · " + p 
 statusStopped:"Stopped",
 statusSnooze:"Snooze: it will ring again in 5 minutes",
 statusSet:(day,time)=>"Set: waking you " + day + " at " + time + ". Good night 🌙",
+cancelBtn:"Cancel alarm", nextLabel:"Next",
+statusRearmed:s=>"Next alarm set: " + s,
+statusPassed:s=>"The saved time had passed, so it was re-set: " + s,
+keepScreenNote:"Please keep the screen on and the phone charging until morning.",
+statusSnoozeLeft:(r,n)=>"Snooze #" + n + ": rings in " + r,
+standbyAlarmLabel:"Next alarm",
+standbyHint:"Tap to go back (the alarm stays set)",
+showStandby:"Show standby screen",
+playFailWarn:"⚠ The recording couldn't be played, so a backup sound is used",
 dayToday:"today", dayTomorrow:"tomorrow",
 testCounting:n=>"Listen: plays in " + n + "s (press again to cancel)",
 testCancelBtn:"Stop listening", testCancelled:"Listening stopped",
@@ -516,6 +552,15 @@ statusGoodMorning:(c,p)=>"Chào buổi sáng. Hôm nay bạn đã thức dậy �
 statusStopped:"Đã dừng",
 statusSnooze:"Báo lại: sẽ reo lại sau 5 phút",
 statusSet:(day,time)=>"Đã đặt: sẽ đánh thức bạn " + day + " lúc " + time + ". Chúc ngủ ngon 🌙",
+cancelBtn:"Hủy báo thức", nextLabel:"Lần tới",
+statusRearmed:s=>"Đã đặt báo thức tiếp theo: " + s,
+statusPassed:s=>"Giờ đã lưu đã qua nên đã đặt lại: " + s,
+keepScreenNote:"Hãy để màn hình bật và cắm sạc cho đến sáng.",
+statusSnoozeLeft:(r,n)=>"Báo lại lần " + n + ": reo sau " + r,
+standbyAlarmLabel:"Báo thức tiếp theo",
+standbyHint:"Chạm để quay lại (báo thức vẫn được giữ)",
+showStandby:"Hiện màn hình chờ",
+playFailWarn:"⚠ Không phát được bản ghi nên sẽ dùng âm thanh dự phòng",
 dayToday:"hôm nay", dayTomorrow:"ngày mai",
 testCounting:n=>"Nghe thử: sẽ phát sau " + n + " giây (nhấn lần nữa để hủy)",
 testCancelBtn:"D\u1eebng nghe th\u1eed", testCancelled:"\u0110\u00e3 d\u1eebng nghe th\u1eed",
@@ -602,6 +647,15 @@ statusGoodMorning:(c,p)=>"Selamat pagi. Hari ini Anda bangun di " + c + " · " +
 statusStopped:"Berhenti",
 statusSnooze:"Tunda: akan berbunyi lagi dalam 5 menit",
 statusSet:(day,time)=>"Diatur: membangunkan Anda " + day + " pukul " + time + ". Selamat tidur 🌙",
+cancelBtn:"Batalkan alarm", nextLabel:"Berikutnya",
+statusRearmed:s=>"Alarm berikutnya diatur: " + s,
+statusPassed:s=>"Waktu tersimpan sudah lewat, jadi diatur ulang: " + s,
+keepScreenNote:"Biarkan layar tetap menyala dan ponsel terhubung ke pengisi daya sampai pagi.",
+statusSnoozeLeft:(r,n)=>"Tunda ke-" + n + ": berbunyi dalam " + r,
+standbyAlarmLabel:"Alarm berikutnya",
+standbyHint:"Ketuk untuk kembali (alarm tetap aktif)",
+showStandby:"Tampilkan layar siaga",
+playFailWarn:"⚠ Rekaman tidak dapat diputar, jadi digunakan suara cadangan",
 dayToday:"hari ini", dayTomorrow:"besok",
 testCounting:n=>"Dengarkan: berbunyi dalam " + n + " detik (tekan lagi untuk membatalkan)",
 testCancelBtn:"Berhenti mendengarkan", testCancelled:"Pendengaran dihentikan",
@@ -688,6 +742,15 @@ statusGoodMorning:(c,p)=>"Selamat pagi. Hari ini anda bangun di " + c + " · " +
 statusStopped:"Berhenti",
 statusSnooze:"Tunda: akan berbunyi semula dalam 5 minit",
 statusSet:(day,time)=>"Ditetapkan: membangunkan anda " + day + " pada " + time + ". Selamat tidur 🌙",
+cancelBtn:"Batalkan penggera", nextLabel:"Seterusnya",
+statusRearmed:s=>"Penggera seterusnya ditetapkan: " + s,
+statusPassed:s=>"Masa tersimpan telah berlalu, jadi ditetapkan semula: " + s,
+keepScreenNote:"Biarkan skrin menyala dan telefon dicas sehingga pagi.",
+statusSnoozeLeft:(r,n)=>"Tunda ke-" + n + ": berbunyi dalam " + r,
+standbyAlarmLabel:"Penggera seterusnya",
+standbyHint:"Ketik untuk kembali (penggera kekal aktif)",
+showStandby:"Tunjuk skrin tunggu sedia",
+playFailWarn:"⚠ Rakaman tidak dapat dimainkan, jadi bunyi sandaran digunakan",
 dayToday:"hari ini", dayTomorrow:"esok",
 testCounting:n=>"Dengarkan: berbunyi dalam " + n + " saat (tekan sekali lagi untuk batal)",
 testCancelBtn:"Berhenti mendengar", testCancelled:"Pendengaran dihentikan",
@@ -774,6 +837,15 @@ statusGoodMorning:(c,p)=>"អរុណសួស្តី។ ថ្ងៃនេ�
 statusStopped:"បានបញ្ឈប់",
 statusSnooze:"ពន្យារ៖ វានឹងរោទ៍ម្តងទៀតក្នុងរយៈពេល 5 នាទី",
 statusSet:(day,time)=>"បានកំណត់៖ នឹងដាស់អ្នក " + day + " នៅម៉ោង " + time + "។ រាត្រីសួស្តី 🌙",
+cancelBtn:"បោះបង់ម៉ោងរោទ៍", nextLabel:"លើកក្រោយ",
+statusRearmed:s=>"បានកំណត់ម៉ោងរោទ៍លើកក្រោយ៖ " + s,
+statusPassed:s=>"ម៉ោងដែលបានរក្សាទុកបានកន្លងផុត ដូច្នេះបានកំណត់ឡើងវិញ៖ " + s,
+keepScreenNote:"សូមទុកអេក្រង់ឱ្យបើក និងសាកថ្មរហូតដល់ព្រឹក។",
+statusSnoozeLeft:(r,n)=>"ពន្យារលើកទី" + n + "៖ រោទ៍ក្នុង " + r,
+standbyAlarmLabel:"ម៉ោងរោទ៍បន្ទាប់",
+standbyHint:"ចុចដើម្បីត្រឡប់ទៅវិញ (ម៉ោងរោទ៍នៅតែរក្សា)",
+showStandby:"បង្ហាញអេក្រង់រង់ចាំ",
+playFailWarn:"⚠ មិនអាចចាក់ការថតបានទេ ដូច្នេះប្រើសំឡេងបម្រុងជំនួស",
 dayToday:"ថ្ងៃនេះ", dayTomorrow:"ថ្ងៃស្អែក",
 testCounting:n=>"ស្តាប់សាកល្បង៖ នឹងរោទ៍ក្នុងរយៈពេល " + n + " វិនាទី (ចុចម្តងទៀតដើម្បីបោះបង់)",
 testCancelBtn:"បញ្ឈប់ការស្តាប់", testCancelled:"បានបញ្ឈប់ការស្តាប់",
@@ -809,6 +881,7 @@ document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.
 const langSel = document.getElementById("langSelect"); if(langSel) langSel.value = lang;
 buildDays();
 renderCollection(playing? playing.id: null);
+if(typeof refreshAlarmUI === "function") refreshAlarmUI();
 }
 document.getElementById("langSelect").addEventListener("change", (e)=>{
 lang = e.target.value; try{ localStorage.setItem("asa_lang", lang);}catch(e){} applyI18n();
@@ -894,6 +967,12 @@ function buildDays(){
       else { prefs.days.push(i); b.classList.add("on"); }
       if(!prefs.days.length){ prefs.days=[i]; b.classList.add("on"); }
       savePrefs();
+      // セット中に曜日を変えたら、予約の曜日も合わせて張り直す（見た目と実態を一致させる）
+      if(typeof booking !== "undefined" && booking && booking.active){
+        booking.days = prefs.days.slice(); booking.nextISO = null; saveBooking();
+        const tg = armAlarm("silent");
+        if(tg) document.getElementById("status").textContent = t("statusRearmed")(fmtNext(tg));
+      }
     };
     daysEl.appendChild(b);
   });
@@ -956,7 +1035,7 @@ function renderCollection(playingId){
 }
 
 // ===== 合成オーディオ（試し聞き用イメージ音・フェードイン） =====
-let ctx=null, master=null, timers=[], playing=null, snoozeTimer=null;
+let ctx=null, master=null, timers=[], playing=null, snoozeTimer=null, snoozeCount=0, snoozeEndsAt=0;
 function audio(){
   if(!ctx){
     ctx = new (window.AudioContext||window.webkitAudioContext)();
@@ -1010,10 +1089,15 @@ function fadeOut(){
   timers.forEach(id=>{ clearTimeout(id); clearInterval(id); }); timers=[];
 }
 // ===== 実録音の再生（採用済みパターンは合成音ではなく実際の録音を鳴らす） =====
+// 実録音は MediaElementAudioSourceNode で WebAudio の master gain に取り込み、
+// 音量スライダーと「ゆっくり大きくなる」フェード（rampIn）を実録音にも効かせる。
+// createMediaElementSource は同じ要素に一度しか呼べないため、取り込み用と
+// 直接再生用（フォールバック）の要素をそれぞれ1つだけ使い回す。
 let realAudio = null;
-function stopRealAudio(){
-  if(!realAudio) return;
-  const a = realAudio; realAudio = null;
+let _routedEl = null, _plainEl = null, _srcNode = null;
+function makeRealEl(){ const a = new Audio(); a.loop = true; a.preload = "auto"; return a; }
+function stopOneEl(a){
+  if(!a) return;
   // 【停止の確実化】iOS Safari では HTMLAudioElement の volume を JS から変更できず
   // （読み出しても常に 1 のまま）、音量フェードで volume が 0 になるのを待つ方式だと
   // pause() に永遠に到達せず、ループ再生が止まらない不具合があった。
@@ -1022,17 +1106,51 @@ function stopRealAudio(){
   try{ a.currentTime = 0; }catch(e){}
   try{ a.removeAttribute("src"); a.load(); }catch(e){}
 }
+function stopRealAudio(){
+  const cur = realAudio; realAudio = null;
+  stopOneEl(cur);
+  if(_routedEl && _routedEl !== cur) stopOneEl(_routedEl);
+  if(_plainEl && _plainEl !== cur) stopOneEl(_plainEl);
+}
+function onRealPlayFailed(p, el, err){
+  if(err && err.name === "AbortError") return; // 停止操作で中断されただけの場合は無視
+  if(realAudio !== el) return;
+  const active = (playing && playing.id === p.id) || (typeof preview !== "undefined" && preview && preview.id === p.id);
+  if(!active) return;
+  // 握りつぶさず警告を出し、合成音での発火にフォールバックする
+  document.getElementById("status").textContent = t("playFailWarn");
+  stopRealAudio();
+  playKind(p.kind);
+}
 function playPatternSound(p){
   if(p && p.file){
     stopRealAudio();
-    const a = new Audio(p.file);
-    a.loop = true; a.volume = 0;
-    realAudio = a;
-    a.play().catch(()=>{});
-    // フェードイン（設定音量まで約1.5秒で段階的に上げる）
-    const target = prefs.vol/100, step = target/12;
-    const iv = setInterval(()=>{ if(realAudio !== a){ clearInterval(iv); return; } a.volume = Math.min(target, a.volume + step); if(a.volume >= target) clearInterval(iv); }, 125);
-    timers.push(iv);
+    try{ audio(); }catch(e){}
+    let el = null, routed = false;
+    // ctx が running のときだけ取り込み経由でも確実に音が出る。それ以外は直接再生に倒す。
+    if(ctx && master && ctx.state === "running"){
+      if(!_routedEl) _routedEl = makeRealEl();
+      el = _routedEl;
+      if(!_srcNode){
+        try{ _srcNode = ctx.createMediaElementSource(el); _srcNode.connect(master); }
+        catch(e){ _srcNode = null; el = null; }
+      }
+      if(el && _srcNode) routed = true;
+    }
+    if(!el){ if(!_plainEl) _plainEl = makeRealEl(); el = _plainEl; routed = false; }
+    el.src = p.file;
+    realAudio = el;
+    if(routed){
+      el.volume = 1; // 音量とフェードは master gain 側（rampIn／音量スライダー）で制御する
+    } else {
+      // 従来の直接再生：要素の volume でフェードイン（設定音量まで約1.5秒）
+      el.volume = 0;
+      const target = prefs.vol/100, step = target/12;
+      const iv = setInterval(()=>{ if(realAudio !== el){ clearInterval(iv); return; } try{ el.volume = Math.min(target, el.volume + step); if(el.volume >= target) clearInterval(iv); }catch(e){ clearInterval(iv); } }, 125);
+      timers.push(iv);
+    }
+    const pr = el.play();
+    if(pr && typeof pr.catch === "function") pr.catch(err=>onRealPlayFailed(p, el, err));
   } else {
     stopRealAudio();
     playKind(p.kind);
@@ -1040,6 +1158,8 @@ function playPatternSound(p){
 }
 function startAlarm(pattern){
   audio(); clearTimeout(snoozeTimer);
+  snoozeEndsAt = 0; // 発火したらスヌーズ表示は終了（回数は「起きた」でリセット）
+  exitStandby(); // 発火時は通常の発火UIを優先表示する
   if(preview) stopPreview(false); // 試し聞き中なら先に確実に止めてから鳴らす
   playing = pattern || nextPattern();
   rampIn(prefs.fade ? 15 : 2);
@@ -1055,36 +1175,180 @@ function startAlarm(pattern){
 function stopAlarm(){
   fadeOut();
   if(playing){ heard.add(playing.id); wakes++; saveHeard(); }
-  document.getElementById("status").textContent = playing ? t("statusGoodMorning")(L(playing.country), L(playing.place)) : t("statusStopped");
+  let msg = playing ? t("statusGoodMorning")(L(playing.country), L(playing.place)) : t("statusStopped");
   document.getElementById("wakeCard").style.display = "none";
   playing = null; renderCollection(null);
+  snoozeCount = 0; snoozeEndsAt = 0;
+  exitStandby();
+  // 予約が有効なら、選択曜日での次回分を自動で再セットする
+  if(typeof booking !== "undefined" && booking && booking.active){
+    booking.nextISO = null;
+    const tg = armAlarm("silent");
+    if(tg) msg += " " + t("statusRearmed")(fmtNext(tg));
+  } else {
+    releaseWakeLock();
+    if(typeof refreshAlarmUI === "function") refreshAlarmUI();
+  }
+  document.getElementById("status").textContent = msg;
 }
 function snoozeAlarm(){
   const current = playing;
   fadeOut(); playing = null;
   document.getElementById("wakeCard").style.display = "none";
-  document.getElementById("status").textContent = t("statusSnooze");
-  snoozeTimer = setTimeout(()=>startAlarm(current), 5*60*1000);
+  snoozeCount++;
+  snoozeEndsAt = Date.now() + 5*60*1000;
+  clearTimeout(snoozeTimer);
+  snoozeTimer = setTimeout(()=>{ snoozeEndsAt = 0; startAlarm(current); }, 5*60*1000);
+  requestWakeLock();
+  document.getElementById("status").textContent = t("statusSnoozeLeft")(fmtMmSs(snoozeEndsAt - Date.now()), snoozeCount);
+  refreshAlarmUI();
+  enterStandby(); // スヌーズ中も待機画面で残り時間と回数を見せる
 }
 
-// ===== アラーム予約（選んだ曜日のうち直近の日にセット） =====
-let alarmTimer=null;
+// ===== アラーム予約（保存・復元・自動リピート・Wake Lock・待機画面） =====
+const BOOK_KEY = "asa_alarm_booking_v1";
+let alarmTimer = null;
+let booking = null; // {time:"07:00", days:[1,2,3,4,5], active:true, nextISO:"..."}
+function saveBooking(){ try{ if(booking) localStorage.setItem(BOOK_KEY, JSON.stringify(booking)); else localStorage.removeItem(BOOK_KEY); }catch(e){} }
+function loadBooking(){ try{ const b = JSON.parse(localStorage.getItem(BOOK_KEY)||"null"); if(b && b.time && Array.isArray(b.days) && b.days.length && b.active) return b; }catch(e){} return null; }
+function computeNext(timeStr, days, from){
+  const parts = String(timeStr).split(":").map(Number);
+  if(parts.length < 2 || isNaN(parts[0]) || isNaN(parts[1])) return null;
+  const base = from || new Date();
+  for(let add=0; add<8; add++){
+    const cand = new Date(base); cand.setDate(base.getDate()+add); cand.setHours(parts[0], parts[1], 0, 0);
+    if(cand > base && days.includes(cand.getDay())) return cand;
+  }
+  return null;
+}
+function fmtNext(d){
+  const dn = t("days")[d.getDay()];
+  const hh = d.getHours(), mm = String(d.getMinutes()).padStart(2,"0");
+  if(lang === "ja") return (d.getMonth()+1) + "月" + d.getDate() + "日（" + dn + "）" + hh + ":" + mm;
+  return (d.getMonth()+1) + "/" + d.getDate() + " (" + dn + ") " + hh + ":" + mm;
+}
+function fmtMmSs(ms){
+  const s = Math.max(0, Math.ceil(ms/1000));
+  return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0");
+}
+function dayLabelFor(target){
+  const now = new Date();
+  const tom = new Date(now); tom.setDate(now.getDate()+1);
+  const same = (a,b)=>a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+  if(same(target, now)) return t("dayToday");
+  if(same(target, tom)) return t("dayTomorrow");
+  return (target.getMonth()+1) + "/" + target.getDate();
+}
+// ===== Wake Lock（対応環境のみ。失敗しても黙ってスキップ） =====
+let wakeLock = null;
+async function requestWakeLock(){
+  try{
+    if(!("wakeLock" in navigator)) return;
+    wakeLock = await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener("release", ()=>{ wakeLock = null; });
+  }catch(e){ /* 未対応・非表示などでは何もしない */ }
+}
+function releaseWakeLock(){ try{ if(wakeLock){ const w = wakeLock; wakeLock = null; w.release(); } }catch(e){} }
+document.addEventListener("visibilitychange", ()=>{
+  if(document.visibilityState === "visible" && ((booking && booking.active) || snoozeEndsAt)) requestWakeLock();
+});
+// ===== 待機画面 =====
+function updateStandby(){
+  const now = new Date();
+  const dn = t("days")[now.getDay()];
+  document.getElementById("sbClock").textContent = now.getHours() + ":" + String(now.getMinutes()).padStart(2,"0");
+  document.getElementById("sbDate").textContent = (lang === "ja")
+    ? (now.getMonth()+1) + "月" + now.getDate() + "日（" + dn + "）"
+    : (now.getMonth()+1) + "/" + now.getDate() + " (" + dn + ")";
+  const nx = document.getElementById("sbNext");
+  if(booking && booking.active && booking.nextISO){
+    nx.textContent = "🔔 " + t("standbyAlarmLabel") + " " + fmtNext(new Date(booking.nextISO));
+    nx.style.display = "block";
+  } else nx.style.display = "none";
+  const sz = document.getElementById("sbSnooze");
+  if(snoozeEndsAt){
+    sz.textContent = t("statusSnoozeLeft")(fmtMmSs(snoozeEndsAt - Date.now()), snoozeCount);
+    sz.style.display = "block";
+  } else sz.style.display = "none";
+}
+function enterStandby(){
+  if(!((booking && booking.active) || snoozeEndsAt)) return;
+  document.getElementById("standby").style.display = "flex";
+  updateStandby();
+}
+function exitStandby(){ document.getElementById("standby").style.display = "none"; }
+document.getElementById("standby").addEventListener("click", ()=>{ exitStandby(); }); // タップで通常表示へ（アラームは解除されない）
+document.getElementById("standbyLink").addEventListener("click", ()=>{ enterStandby(); });
+// ===== セット状態の見える化 =====
+function refreshAlarmUI(){
+  const armed = !!(booking && booking.active && booking.nextISO);
+  const badge = document.getElementById("armedBadge");
+  if(armed){
+    badge.style.display = "block";
+    badge.textContent = "🔔 " + t("nextLabel") + " " + fmtNext(new Date(booking.nextISO));
+  } else badge.style.display = "none";
+  document.getElementById("setBtn").textContent = (booking && booking.active) ? t("cancelBtn") : t("setBtn");
+  document.getElementById("standbyLink").style.display = ((booking && booking.active) || snoozeEndsAt) ? "block" : "none";
+  if(document.getElementById("standby").style.display !== "none") updateStandby();
+}
+// ===== アーム（タイマーを張る）／解除 =====
+function armAlarm(mode){
+  clearTimeout(alarmTimer); alarmTimer = null;
+  if(!booking || !booking.active) return null;
+  const now = new Date();
+  const savedNext = booking.nextISO ? new Date(booking.nextISO) : null;
+  const target = computeNext(booking.time, booking.days, now);
+  if(!target){ booking.active = false; saveBooking(); refreshAlarmUI(); return null; }
+  const wasPassed = (mode === "restore" && savedNext && savedNext.getTime() <= now.getTime());
+  booking.nextISO = target.toISOString(); saveBooking();
+  alarmTimer = setTimeout(onAlarmFire, target - now);
+  requestWakeLock();
+  if(mode === "restore"){
+    document.getElementById("status").textContent =
+      (wasPassed ? t("statusPassed")(fmtNext(target)) : t("statusRearmed")(fmtNext(target))) + " " + t("keepScreenNote");
+  }
+  refreshAlarmUI();
+  return target;
+}
+function onAlarmFire(){
+  exitStandby(); // 発火UI（止める／スヌーズ）を優先表示
+  startAlarm();
+}
+function cancelAlarm(){
+  clearTimeout(alarmTimer); alarmTimer = null;
+  clearTimeout(snoozeTimer); snoozeCount = 0; snoozeEndsAt = 0;
+  booking = null; saveBooking();
+  releaseWakeLock();
+  exitStandby();
+  refreshAlarmUI();
+  document.getElementById("status").textContent = t("statusDefault");
+}
 document.getElementById("setBtn").onclick = ()=>{
+  if(booking && booking.active){ cancelAlarm(); return; }
   audio();
   const v = document.getElementById("alarmTime").value; if(!v) return;
-  const [h,m] = v.split(":").map(Number);
-  const now = new Date();
-  let target = null;
-  for(let add=0; add<8; add++){
-    const cand = new Date(now); cand.setDate(now.getDate()+add); cand.setHours(h,m,0,0);
-    if(cand > now && prefs.days.includes(cand.getDay())){ target = cand; break; }
-  }
+  booking = {time:v, days:prefs.days.slice(), active:true, nextISO:null};
+  saveBooking();
+  const target = armAlarm("set");
   if(!target) return;
-  clearTimeout(alarmTimer);
-  alarmTimer = setTimeout(()=>{ startAlarm(); }, target-now);
-  const dayLabel = target.getDate()===now.getDate() ? t("dayToday") : (target.getDate()===now.getDate()+1 ? t("dayTomorrow") : (target.getMonth()+1)+"/"+target.getDate());
-  document.getElementById("status").textContent = t("statusSet")(dayLabel, v);
+  document.getElementById("status").textContent = t("statusSet")(dayLabelFor(target), v) + " " + t("keepScreenNote");
+  enterStandby(); // セット後は自動で夜間待機画面へ
 };
+// 1秒ごとのUI更新（待機画面の時計・スヌーズ残り時間）
+setInterval(()=>{
+  if(document.getElementById("standby").style.display !== "none") updateStandby();
+  if(snoozeEndsAt && !playing){
+    document.getElementById("status").textContent = t("statusSnoozeLeft")(fmtMmSs(snoozeEndsAt - Date.now()), snoozeCount);
+  }
+}, 1000);
+// ページ読み込み時：保存された予約があれば復元してタイマーを張り直す
+function restoreBooking(){
+  booking = loadBooking();
+  if(!booking){ refreshAlarmUI(); return; }
+  prefs.days = booking.days.slice(); savePrefs(); buildDays();
+  const ti = document.getElementById("alarmTime"); if(ti) ti.value = booking.time;
+  armAlarm("restore");
+}
 let testTimer = null;
 document.getElementById("playNowBtn").onclick = ()=>{
   if(testTimer){ clearTimeout(testTimer); testTimer = null; document.getElementById("status").textContent = t("testCancelled"); document.getElementById("playNowBtn").textContent = t("playNowBtn"); return; }
@@ -1168,6 +1432,7 @@ listEl.addEventListener("click", (e)=>{
 
 // ===== 初期表示（言語を適用して描画） =====
 applyI18n();
+restoreBooking();
 </script>
 </body>
 </html>
