@@ -132,6 +132,17 @@
   #standby .sb-snooze{font-size:20px;font-weight:800;margin-top:14px;color:#ffd9a0;line-height:1.5}
   #standby .sb-hint{position:absolute;bottom:34px;left:16px;right:16px;font-size:12px;color:#5f7681;line-height:1.6}
 
+  /* 眠りの音カード／睡眠画面（待機画面よりさらに暗く、アラーム待機と混同しない表示） */
+  #sleepSelect{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:14px;color:var(--text)}
+  #sleepStatus{text-align:center;font-size:13px;color:var(--muted);min-height:20px;margin-top:10px;line-height:1.7;font-weight:700}
+  #sleepScreen{position:fixed;inset:0;background:#000;color:#5f747e;z-index:95;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:24px}
+  #sleepScreen .sl-mode{font-size:12px;font-weight:800;letter-spacing:.3em;color:#41525b;margin-bottom:18px}
+  #sleepScreen .sl-clock{font-size:84px;font-weight:800;letter-spacing:.02em;line-height:1.1;font-variant-numeric:tabular-nums;color:#7e939e}
+  #sleepScreen .sl-sound{font-size:17px;font-weight:700;margin-top:30px;color:#93a9b4;line-height:1.6}
+  #sleepScreen .sl-left{font-size:15px;font-weight:700;margin-top:10px;color:#5f747e;font-variant-numeric:tabular-nums}
+  #sleepScreen .sl-stop{width:auto;margin-top:44px;padding:18px 52px;font-size:17px;background:#141d23;color:#c3d5dd;border:1px solid #2b3941;border-radius:999px;cursor:pointer}
+  #sleepScreen .sl-hint{position:absolute;bottom:34px;left:16px;right:16px;font-size:12px;color:#3d4c54;line-height:1.6}
+
 
   .langbar{display:flex;justify-content:center;margin-bottom:6px}
   .langbar select{flex:none;width:auto;max-width:100%;margin:0;padding:6px 12px;font-size:12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;cursor:pointer;font-family:inherit}
@@ -220,6 +231,23 @@
     <button class="danger" id="snoozeBtn" data-i18n="snoozeBtn">あと5分寝る</button>
   </div>
 
+  <div class="card" id="sleepCard">
+    <h2 data-i18n="sleepTitle">眠りの音</h2>
+    <p class="lead" data-i18n="sleepLead">日本が夜のとき、世界のどこかは朝。その朝の音で、眠る。</p>
+    <div class="label" data-i18n="sleepSoundLabel">音を選ぶ</div>
+    <select id="sleepSelect" aria-label="sleep sound"></select>
+    <div class="label" data-i18n="sleepTimerLabel">スリープタイマー</div>
+    <div class="seg" id="sleepTimerSeg">
+      <button type="button" data-smin="15" data-i18n="sleepT15">15分</button>
+      <button type="button" data-smin="30" class="on" data-i18n="sleepT30">30分</button>
+      <button type="button" data-smin="60" data-i18n="sleepT60">60分</button>
+      <button type="button" data-smin="0" data-i18n="sleepTimerOff">タイマーなし</button>
+    </div>
+    <button class="primary" id="sleepBtn" data-i18n="sleepPlayBtn">再生する</button>
+    <button class="small-link" id="sleepScreenLink" data-i18n="showSleepScreen" style="display:none">眠りの画面を表示</button>
+    <div id="sleepStatus"></div>
+  </div>
+
   <div class="card bluegrey">
     <h2 data-i18n="collectionTitle">あなたの朝の旅</h2>
     <p class="lead" data-i18n="collectionLead">まずは気になる音をタップして、聞いてみてください。目覚めるたびに、旅先がひとつずつ増えていきます。</p>
@@ -250,6 +278,15 @@
   <div class="sb-next" id="sbNext" style="display:none"></div>
   <div class="sb-snooze" id="sbSnooze" style="display:none"></div>
   <p class="sb-hint" data-i18n="standbyHint">タップで通常表示に戻ります（アラームは解除されません）</p>
+</div>
+
+<div id="sleepScreen" style="display:none" role="button" aria-label="sleep screen">
+  <div class="sl-mode" data-i18n="sleepTitle">眠りの音</div>
+  <div class="sl-clock" id="slClock">--:--</div>
+  <div class="sl-sound" id="slSound"></div>
+  <div class="sl-left" id="slLeft"></div>
+  <button class="sl-stop" id="slStopBtn" type="button" data-i18n="sleepStopBtn">停止する</button>
+  <p class="sl-hint" data-i18n="sleepScreenHint">タップで通常表示に戻ります（再生は続きます）</p>
 </div>
 
 <div class="modal" id="fbModal">
@@ -370,6 +407,16 @@ standbyAlarmLabel:"次回のアラーム",
 standbyHint:"タップで通常表示に戻ります（アラームは解除されません）",
 showStandby:"待機画面を表示",
 playFailWarn:"⚠ 録音を再生できなかったため、代わりの音で鳴らします",
+sleepTitle:"眠りの音",
+sleepLead:"日本が夜のとき、世界のどこかは朝。その朝の音で、眠る。",
+sleepSoundLabel:"音を選ぶ", sleepRandom:"おまかせ（ランダム）",
+sleepTimerLabel:"スリープタイマー", sleepT15:"15分", sleepT30:"30分", sleepT60:"60分", sleepTimerOff:"タイマーなし",
+sleepPlayBtn:"再生する", sleepStopBtn:"停止する",
+sleepPlaying:(c,p,s)=>c + "・" + p + "「" + s + "」を再生中",
+sleepRemain:r=>"あと " + r, sleepElapsed:r=>r + " 経過",
+sleepEnded:"スリープタイマーで停止しました。おやすみなさい 🌙",
+showSleepScreen:"眠りの画面を表示",
+sleepScreenHint:"タップで通常表示に戻ります（再生は続きます）",
 dayToday:"今日", dayTomorrow:"明日",
 testCounting:n=>"試聴：" + n + "秒後に鳴ります（もう一度押すと中止）",
 testCancelBtn:"テストを中止する", testCancelled:"テストを中止しました",
@@ -465,6 +512,16 @@ standbyAlarmLabel:"Next alarm",
 standbyHint:"Tap to go back (the alarm stays set)",
 showStandby:"Show standby screen",
 playFailWarn:"⚠ The recording couldn't be played, so a backup sound is used",
+sleepTitle:"Sounds for Sleep",
+sleepLead:"When it's night in Japan, it's morning somewhere in the world. Fall asleep to that morning.",
+sleepSoundLabel:"Choose a sound", sleepRandom:"Surprise me (random)",
+sleepTimerLabel:"Sleep timer", sleepT15:"15 min", sleepT30:"30 min", sleepT60:"60 min", sleepTimerOff:"No timer",
+sleepPlayBtn:"Play", sleepStopBtn:"Stop",
+sleepPlaying:(c,p,s)=>"Playing: " + p + ", " + c + " — " + s,
+sleepRemain:r=>r + " left", sleepElapsed:r=>r + " elapsed",
+sleepEnded:"Stopped by the sleep timer. Good night 🌙",
+showSleepScreen:"Show sleep screen",
+sleepScreenHint:"Tap to go back (playback continues)",
 dayToday:"today", dayTomorrow:"tomorrow",
 testCounting:n=>"Listen: plays in " + n + "s (press again to cancel)",
 testCancelBtn:"Stop listening", testCancelled:"Listening stopped",
@@ -561,6 +618,16 @@ standbyAlarmLabel:"Báo thức tiếp theo",
 standbyHint:"Chạm để quay lại (báo thức vẫn được giữ)",
 showStandby:"Hiện màn hình chờ",
 playFailWarn:"⚠ Không phát được bản ghi nên sẽ dùng âm thanh dự phòng",
+sleepTitle:"Âm thanh để ngủ",
+sleepLead:"Khi Nhật Bản là ban đêm, ở đâu đó trên thế giới đang là buổi sáng. Hãy ngủ cùng âm thanh của buổi sáng ấy.",
+sleepSoundLabel:"Chọn âm thanh", sleepRandom:"Ngẫu nhiên",
+sleepTimerLabel:"Hẹn giờ tắt", sleepT15:"15 phút", sleepT30:"30 phút", sleepT60:"60 phút", sleepTimerOff:"Không hẹn giờ",
+sleepPlayBtn:"Phát", sleepStopBtn:"Dừng",
+sleepPlaying:(c,p,s)=>"Đang phát: " + p + " (" + c + ") — " + s,
+sleepRemain:r=>"còn " + r, sleepElapsed:r=>"đã qua " + r,
+sleepEnded:"Đã dừng theo hẹn giờ. Chúc ngủ ngon 🌙",
+showSleepScreen:"Hiện màn hình ngủ",
+sleepScreenHint:"Chạm để quay lại (vẫn tiếp tục phát)",
 dayToday:"hôm nay", dayTomorrow:"ngày mai",
 testCounting:n=>"Nghe thử: sẽ phát sau " + n + " giây (nhấn lần nữa để hủy)",
 testCancelBtn:"D\u1eebng nghe th\u1eed", testCancelled:"\u0110\u00e3 d\u1eebng nghe th\u1eed",
@@ -656,6 +723,16 @@ standbyAlarmLabel:"Alarm berikutnya",
 standbyHint:"Ketuk untuk kembali (alarm tetap aktif)",
 showStandby:"Tampilkan layar siaga",
 playFailWarn:"⚠ Rekaman tidak dapat diputar, jadi digunakan suara cadangan",
+sleepTitle:"Suara untuk Tidur",
+sleepLead:"Saat Jepang malam, di suatu tempat di dunia sedang pagi. Tidurlah dengan suara pagi itu.",
+sleepSoundLabel:"Pilih suara", sleepRandom:"Acak (kejutan)",
+sleepTimerLabel:"Pengatur waktu tidur", sleepT15:"15 mnt", sleepT30:"30 mnt", sleepT60:"60 mnt", sleepTimerOff:"Tanpa timer",
+sleepPlayBtn:"Putar", sleepStopBtn:"Berhenti",
+sleepPlaying:(c,p,s)=>"Diputar: " + p + ", " + c + " — " + s,
+sleepRemain:r=>"tersisa " + r, sleepElapsed:r=>"sudah " + r,
+sleepEnded:"Berhenti oleh pengatur waktu. Selamat tidur 🌙",
+showSleepScreen:"Tampilkan layar tidur",
+sleepScreenHint:"Ketuk untuk kembali (pemutaran berlanjut)",
 dayToday:"hari ini", dayTomorrow:"besok",
 testCounting:n=>"Dengarkan: berbunyi dalam " + n + " detik (tekan lagi untuk membatalkan)",
 testCancelBtn:"Berhenti mendengarkan", testCancelled:"Pendengaran dihentikan",
@@ -751,6 +828,16 @@ standbyAlarmLabel:"Penggera seterusnya",
 standbyHint:"Ketik untuk kembali (penggera kekal aktif)",
 showStandby:"Tunjuk skrin tunggu sedia",
 playFailWarn:"⚠ Rakaman tidak dapat dimainkan, jadi bunyi sandaran digunakan",
+sleepTitle:"Bunyi untuk Tidur",
+sleepLead:"Apabila Jepun malam, di suatu tempat di dunia sedang pagi. Tidurlah dengan bunyi pagi itu.",
+sleepSoundLabel:"Pilih bunyi", sleepRandom:"Rawak (kejutan)",
+sleepTimerLabel:"Pemasa tidur", sleepT15:"15 min", sleepT30:"30 min", sleepT60:"60 min", sleepTimerOff:"Tiada pemasa",
+sleepPlayBtn:"Main", sleepStopBtn:"Berhenti",
+sleepPlaying:(c,p,s)=>"Dimainkan: " + p + ", " + c + " — " + s,
+sleepRemain:r=>"berbaki " + r, sleepElapsed:r=>"sudah " + r,
+sleepEnded:"Berhenti oleh pemasa. Selamat tidur 🌙",
+showSleepScreen:"Tunjuk skrin tidur",
+sleepScreenHint:"Ketik untuk kembali (mainan diteruskan)",
 dayToday:"hari ini", dayTomorrow:"esok",
 testCounting:n=>"Dengarkan: berbunyi dalam " + n + " saat (tekan sekali lagi untuk batal)",
 testCancelBtn:"Berhenti mendengar", testCancelled:"Pendengaran dihentikan",
@@ -846,6 +933,16 @@ standbyAlarmLabel:"ម៉ោងរោទ៍បន្ទាប់",
 standbyHint:"ចុចដើម្បីត្រឡប់ទៅវិញ (ម៉ោងរោទ៍នៅតែរក្សា)",
 showStandby:"បង្ហាញអេក្រង់រង់ចាំ",
 playFailWarn:"⚠ មិនអាចចាក់ការថតបានទេ ដូច្នេះប្រើសំឡេងបម្រុងជំនួស",
+sleepTitle:"សំឡេងសម្រាប់គេង",
+sleepLead:"ពេលជប៉ុនជាយប់ កន្លែងណាមួយក្នុងពិភពលោកកំពុងជាព្រឹក។ សូមគេងជាមួយសំឡេងព្រឹកនោះ។",
+sleepSoundLabel:"ជ្រើសរើសសំឡេង", sleepRandom:"ចៃដន្យ",
+sleepTimerLabel:"កម្មវិធីកំណត់ពេលគេង", sleepT15:"15 នាទី", sleepT30:"30 នាទី", sleepT60:"60 នាទី", sleepTimerOff:"គ្មានកម្មវិធីកំណត់ម៉ោង",
+sleepPlayBtn:"ចាក់", sleepStopBtn:"បញ្ឈប់",
+sleepPlaying:(c,p,s)=>"កំពុងចាក់៖ " + p + " (" + c + ") — " + s,
+sleepRemain:r=>"នៅសល់ " + r, sleepElapsed:r=>"កន្លងទៅ " + r,
+sleepEnded:"បានបញ្ឈប់ដោយកម្មវិធីកំណត់ម៉ោង។ រាត្រីសួស្តី 🌙",
+showSleepScreen:"បង្ហាញអេក្រង់គេង",
+sleepScreenHint:"ប៉ះដើម្បីត្រឡប់ទៅវិញ (ការចាក់នៅតែបន្ត)",
 dayToday:"ថ្ងៃនេះ", dayTomorrow:"ថ្ងៃស្អែក",
 testCounting:n=>"ស្តាប់សាកល្បង៖ នឹងរោទ៍ក្នុងរយៈពេល " + n + " វិនាទី (ចុចម្តងទៀតដើម្បីបោះបង់)",
 testCancelBtn:"បញ្ឈប់ការស្តាប់", testCancelled:"បានបញ្ឈប់ការស្តាប់",
@@ -882,6 +979,8 @@ const langSel = document.getElementById("langSelect"); if(langSel) langSel.value
 buildDays();
 renderCollection(playing? playing.id: null);
 if(typeof refreshAlarmUI === "function") refreshAlarmUI();
+if(typeof buildSleepOptions === "function") buildSleepOptions();
+if(typeof updateSleepUI === "function") updateSleepUI();
 }
 document.getElementById("langSelect").addEventListener("change", (e)=>{
 lang = e.target.value; try{ localStorage.setItem("asa_lang", lang);}catch(e){} applyI18n();
@@ -1157,6 +1256,7 @@ function playPatternSound(p){
   }
 }
 function startAlarm(pattern){
+  if(typeof stopSleepNow === "function") stopSleepNow(); // アラーム優先：眠りの音は止める
   audio(); clearTimeout(snoozeTimer);
   snoozeEndsAt = 0; // 発火したらスヌーズ表示は終了（回数は「起きた」でリセット）
   exitStandby(); // 発火時は通常の発火UIを優先表示する
@@ -1326,6 +1426,7 @@ function cancelAlarm(){
 document.getElementById("setBtn").onclick = ()=>{
   if(booking && booking.active){ cancelAlarm(); return; }
   audio();
+  if(typeof stopSleepNow === "function") stopSleepNow(); // セット操作をしたら眠りの音は止める（競合回避）
   const v = document.getElementById("alarmTime").value; if(!v) return;
   booking = {time:v, days:prefs.days.slice(), active:true, nextISO:null};
   saveBooking();
@@ -1409,6 +1510,7 @@ listEl.addEventListener("click", (e)=>{
   const id = b.dataset.pv;
   if(preview && preview.id === id){ stopPreview(true); return; }
   if(playing && !preview) return; // アラーム再生中は無効
+  if(typeof stopSleepNow === "function") stopSleepNow(); // 試し聞き開始時は眠りの音を止める（競合回避）
   stopPreview(false);
   const p = ALL_PATTERNS.find(x=>x.id===id); if(!p) return;
   audio(); preview = p; playing = p; rampIn(2); playPatternSound(p);
@@ -1429,6 +1531,199 @@ listEl.addEventListener("click", (e)=>{
   const row = ask.querySelector(".row"); if(row) row.style.display = "none";
   setTimeout(()=>{ ask.style.display = "none"; }, 1600);
 });
+
+// ===== 眠りの音（夜の顔：実録音のループ再生＋スリープタイマー＋暗い睡眠画面） =====
+// 試し聞き／アラームとは別の専用要素で再生し、master gain 経由で音量を効かせる。
+// 評価UI（.pvAsk）は出さず、目覚め記録にも数えない。アラームが優先（発火・セットで停止）。
+let _sleepRoutedEl = null, _sleepPlainEl = null, _sleepSrcNode = null, _sleepGain = null;
+const slp = {pat:null, el:null, routed:false, endsAt:0, startedAt:0, tick:null, fadeIv:null, fading:false, seamDip:false, fullLevel:1};
+let sleepTimerMin = 30;
+function buildSleepOptions(){
+  const sel = document.getElementById("sleepSelect");
+  if(!sel) return;
+  const cur = sel.value || "random";
+  sel.innerHTML = "";
+  const o0 = document.createElement("option");
+  o0.value = "random"; o0.textContent = t("sleepRandom");
+  sel.appendChild(o0);
+  ALL_PATTERNS.forEach(p=>{
+    const o = document.createElement("option");
+    o.value = p.id;
+    o.textContent = p.flag + " " + L(p.country) + "｜" + L(p.place) + (lang === "ja" ? "「" + L(p.sound) + "」" : " - " + L(p.sound));
+    sel.appendChild(o);
+  });
+  sel.value = [...sel.options].some(o=>o.value === cur) ? cur : "random";
+}
+function sleepTimeText(){
+  if(!slp.pat) return "";
+  if(slp.endsAt) return t("sleepRemain")(fmtMmSs(slp.endsAt - Date.now()));
+  return t("sleepElapsed")(fmtMmSs(Date.now() - slp.startedAt));
+}
+function updateSleepTexts(){
+  if(!slp.pat) return;
+  const txt = t("sleepPlaying")(L(slp.pat.country), L(slp.pat.place), L(slp.pat.sound));
+  const tt = sleepTimeText();
+  document.getElementById("sleepStatus").textContent = (lang === "ja") ? txt + "（" + tt + "）" : txt + " · " + tt;
+  document.getElementById("slLeft").textContent = tt;
+}
+function updateSleepUI(keep){
+  const btn = document.getElementById("sleepBtn");
+  if(btn) btn.textContent = slp.pat ? t("sleepStopBtn") : t("sleepPlayBtn");
+  const link = document.getElementById("sleepScreenLink");
+  if(link) link.style.display = slp.pat ? "block" : "none";
+  if(slp.pat) updateSleepTexts();
+  else if(!keep){ const st = document.getElementById("sleepStatus"); if(st) st.textContent = ""; }
+}
+function rampLevel(el, gainNode, to, sec){
+  if(gainNode && ctx){
+    const g = gainNode.gain, t0 = ctx.currentTime;
+    g.cancelScheduledValues(t0); g.setValueAtTime(g.value, t0);
+    g.linearRampToValueAtTime(Math.max(0, to), t0 + Math.max(0.05, sec));
+    return;
+  }
+  if(!el) return;
+  if(slp.fadeIv) clearInterval(slp.fadeIv);
+  const from = el.volume, steps = Math.max(1, Math.round(sec/0.1)), dv = (to - from)/steps;
+  let i = 0;
+  slp.fadeIv = setInterval(()=>{
+    i++;
+    try{ el.volume = Math.min(1, Math.max(0, from + dv*i)); }catch(e){}
+    if(i >= steps){ clearInterval(slp.fadeIv); slp.fadeIv = null; }
+  }, 100);
+}
+function startSleep(){
+  if(playing && !preview) return; // アラーム鳴動中は開始しない
+  if(preview) stopPreview(false);
+  stopSleepNow();
+  audio();
+  const selEl = document.getElementById("sleepSelect");
+  const sel = selEl ? selEl.value : "random";
+  let p = (sel && sel !== "random") ? ALL_PATTERNS.find(x=>x.id === sel) : null;
+  if(!p && ALL_PATTERNS.length) p = ALL_PATTERNS[Math.floor(Math.random()*ALL_PATTERNS.length)];
+  if(!p || !p.file) return;
+  let el = null, routed = false;
+  if(ctx && master && ctx.state === "running"){
+    if(!_sleepRoutedEl) _sleepRoutedEl = makeRealEl();
+    el = _sleepRoutedEl;
+    if(!_sleepSrcNode){
+      try{
+        _sleepSrcNode = ctx.createMediaElementSource(el);
+        _sleepGain = ctx.createGain(); _sleepGain.gain.value = 0;
+        _sleepSrcNode.connect(_sleepGain); _sleepGain.connect(master);
+      }catch(e){ _sleepSrcNode = null; el = null; }
+    }
+    if(el && _sleepSrcNode) routed = true;
+  }
+  if(!el){ if(!_sleepPlainEl) _sleepPlainEl = makeRealEl(); el = _sleepPlainEl; routed = false; }
+  stopOneEl(el); // 前回の残りを確実に止めてから差し替える
+  el.src = p.file; el.loop = true;
+  slp.pat = p; slp.el = el; slp.routed = routed;
+  slp.startedAt = Date.now();
+  slp.endsAt = sleepTimerMin > 0 ? Date.now() + sleepTimerMin*60*1000 : 0;
+  slp.fading = false; slp.seamDip = false;
+  slp.fullLevel = routed ? 1 : prefs.vol/100;
+  if(routed){
+    const t0 = ctx.currentTime;
+    master.gain.cancelScheduledValues(t0); master.gain.setValueAtTime(master.gain.value, t0);
+    master.gain.linearRampToValueAtTime(prefs.vol/100, t0 + 0.3);
+    _sleepGain.gain.cancelScheduledValues(t0); _sleepGain.gain.setValueAtTime(0, t0);
+    el.volume = 1; // 音量は gain 側で制御する
+    rampLevel(el, _sleepGain, 1, 2.5);
+  } else {
+    try{ el.volume = 0; }catch(e){}
+    rampLevel(el, null, prefs.vol/100, 2.5);
+  }
+  const pr = el.play();
+  if(pr && typeof pr.catch === "function") pr.catch(()=>{ if(slp.el === el){ stopSleepNow(); document.getElementById("sleepStatus").textContent = t("playFailWarn"); } });
+  requestWakeLock();
+  if(slp.tick) clearInterval(slp.tick);
+  slp.tick = setInterval(sleepTickFn, 500);
+  updateSleepUI();
+  enterSleepScreen();
+}
+function stopSleepNow(){ // 即時停止（アラーム優先・競合回避用）
+  if(slp.tick){ clearInterval(slp.tick); slp.tick = null; }
+  if(slp.fadeIv){ clearInterval(slp.fadeIv); slp.fadeIv = null; }
+  const el = slp.el;
+  slp.pat = null; slp.el = null; slp.routed = false; slp.endsAt = 0; slp.fading = false; slp.seamDip = false;
+  if(el) stopOneEl(el);
+  exitSleepScreen();
+  if(!((typeof booking !== "undefined" && booking && booking.active) || snoozeEndsAt)) releaseWakeLock();
+  updateSleepUI();
+}
+function stopSleepSoft(natural){ // ボタン／タイマー終了：短くフェードしてから止める
+  if(!slp.el){ stopSleepNow(); return; }
+  if(slp.tick){ clearInterval(slp.tick); slp.tick = null; }
+  const el = slp.el, gn = slp.routed ? _sleepGain : null;
+  slp.pat = null; slp.el = null; slp.routed = false; slp.endsAt = 0; slp.fading = false; slp.seamDip = false;
+  rampLevel(el, gn, 0, 0.6);
+  setTimeout(()=>{ if(slp.el !== el) stopOneEl(el); }, 750);
+  exitSleepScreen();
+  if(!((typeof booking !== "undefined" && booking && booking.active) || snoozeEndsAt)) releaseWakeLock();
+  updateSleepUI(!!natural);
+  if(natural) document.getElementById("sleepStatus").textContent = t("sleepEnded");
+}
+function sleepTickFn(){
+  if(!slp.pat || !slp.el) return;
+  const now = Date.now();
+  if(slp.endsAt){
+    const remain = slp.endsAt - now;
+    if(remain <= 0){ stopSleepSoft(true); return; }
+    if(remain <= 30000 && !slp.fading){ // 終了間際は約30秒かけてゆっくり下げる
+      slp.fading = true;
+      rampLevel(slp.el, slp.routed ? _sleepGain : null, 0, remain/1000);
+    }
+  }
+  // ループのつなぎ目：終端手前で少しだけ音量を落とし、巻き戻ったら戻す（継ぎ目を目立たなくする）
+  const el = slp.el;
+  if(el && !slp.fading && el.duration && isFinite(el.duration) && el.duration > 5){
+    const ct = el.currentTime, dur = el.duration;
+    if(!slp.seamDip && ct > 2 && dur - ct < 1.1){
+      slp.seamDip = true;
+      rampLevel(el, slp.routed ? _sleepGain : null, slp.fullLevel * 0.25, 0.5);
+    } else if(slp.seamDip && ct < 1.2){
+      slp.seamDip = false;
+      rampLevel(el, slp.routed ? _sleepGain : null, slp.fullLevel, 0.9);
+    }
+  }
+  updateSleepTexts();
+  if(document.getElementById("sleepScreen").style.display !== "none") updateSleepScreen();
+}
+// ===== 睡眠画面（待機画面より暗く、🌙マーカーで区別） =====
+function updateSleepScreen(){
+  const now = new Date();
+  document.getElementById("slClock").textContent = now.getHours() + ":" + String(now.getMinutes()).padStart(2,"0");
+  if(slp.pat){
+    document.getElementById("slSound").textContent = slp.pat.flag + " " + L(slp.pat.country) + "｜" + L(slp.pat.place) + (lang === "ja" ? "「" + L(slp.pat.sound) + "」" : " - " + L(slp.pat.sound));
+  }
+  updateSleepTexts();
+}
+function enterSleepScreen(){
+  if(!slp.pat) return;
+  document.getElementById("sleepScreen").style.display = "flex";
+  updateSleepScreen();
+}
+function exitSleepScreen(){ document.getElementById("sleepScreen").style.display = "none"; }
+document.getElementById("sleepScreen").addEventListener("click", ()=>{ exitSleepScreen(); }); // タップで通常表示へ（再生は続く）
+document.getElementById("slStopBtn").addEventListener("click", (e)=>{ e.stopPropagation(); stopSleepSoft(false); });
+document.getElementById("sleepScreenLink").addEventListener("click", ()=>{ enterSleepScreen(); });
+document.getElementById("sleepBtn").addEventListener("click", ()=>{ if(slp.pat) stopSleepSoft(false); else startSleep(); });
+document.querySelectorAll("#sleepTimerSeg button").forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll("#sleepTimerSeg button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    sleepTimerMin = parseInt(b.dataset.smin, 10) || 0;
+    if(slp.pat){ // 再生中にタイマーを変えたら、その場で残り時間を組み直す
+      slp.endsAt = sleepTimerMin > 0 ? Date.now() + sleepTimerMin*60*1000 : 0;
+      if(slp.fading && (!slp.endsAt || slp.endsAt - Date.now() > 30000)){
+        slp.fading = false;
+        rampLevel(slp.el, slp.routed ? _sleepGain : null, slp.fullLevel, 0.8);
+      }
+      updateSleepTexts();
+    }
+  };
+});
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible" && slp.pat) requestWakeLock(); });
 
 // ===== 初期表示（言語を適用して描画） =====
 applyI18n();
